@@ -1,13 +1,18 @@
 **[View the project site](https://evelinortiz-munoz-code.github.io/finalproject/)**
 
 # Problem Definition
-The rise of food insecurity in Rhode Island is projected to worsen amidst rising grocery prices and federal policy cuts to SNAP. Rhode Island is experiencing a persistent upward trend in food insecurity. According to the Rhode Island Community Food Bank's 2025 Report, food insecurity affects one in three Rhode Island households, and remains higher than pre-pandemic levels. Between July 2025 and August 2026, SNAP participation has dropped by 18.5% or around 26,000 participants, roughly translating to almost $6 million dollars a month statewide. 
+Food insecurity in Rhode Island has risen steadily and persistently remains above pre-pandemic levels. According to the Rhode Island Community Food Bank's 2025 Report, food insecurity affects one in three Rhode Island households, and remains higher than pre-pandemic levels (Rhode Island Community Food Bank, 2025). Between July 2025 and August 2026, Rhode Island's SNAP participation fell by 18.5%, or about 26,000 participants. This is roughly $6 million less in food benefits each month statewide (Brown Daily Herald, 2026). With food insecurity in Rhode Island projected to worsen amid rising grocery prices and federal cuts to SNAP, the state government should pursue measures that protect food access, particularly for communities affected by SNAP loss. 
 	
-Audience: Executive Office of Health and Human Services
+**Audience:** Executive Office of Health and Human Services
 
 
 # Background Summary 
-Federal disruptions and legislation considerably impact food access for Rhode Islanders. During the federal government shutdown in November 2025, more than 102,000 Rhode Islanders sought food assistance from the Rhode Island Community Food Bank. 
+Household budgets are under added strain from rising grocery prices, which have outpaced general inflation in recent years (USDA Economic Research Service, 2025). Low-income households spend a larger share of their income on food, so they have the least room to absorb these increases and often cut back on quantity or quality, or skip meals.
+
+Federal disruptions and legislation considerably impact food access for Rhode Islanders. During the federal government shutdown in November 2025, more than 102,000 Rhode Islanders sought food assistance from the Rhode Island Community Food Bank. At the same time, federal changes to the Supplemental Nutrition Assistance Program (SNAP) are shrinking the main safety net against hunger. The 2025 federal reconciliation law (Pub. L. 119-21) tightened work requirements and eligibility rules and shifted more administrative and benefit costs to states (Congressional Budget Office, 2025). 
+
+Because SNAP benefits are spent at local grocers and retailers, the loss also reduces local economic activity. It places more demand on food pantries and charitable networks that are already stretched. These trends point to the need for state-level measures that protect food access, especially for the communities most affected by SNAP loss. Without intervention, communities that lose SNAP benefits, including low-income families, seniors, and people with disabilities, will face growing gaps in food access. The state government has tools to respond. It could supplement benefits, ease administrative barriers to enrollment, and fund local food access programs. 
+
 
 ## Key Federal Legislation
 HR1 has implemented the following provisions: 
@@ -39,6 +44,18 @@ Food Insecurity in Rhode Island 2024 (Feeding America
 - Method: Complete data request form to receive dataset from Feeding America
 
 Note: USDA has cancelled their collection of food insecurity data, follow up with Feeding America's data
+
+# Policy Options
+
+## Criteria
+
+# Option #1
+
+# Option 2
+
+# Option 3
+
+# Recommendation
 
 # Short Text Analysis Assignment 10/29
 - Selected 25 documents on food access and SNAP benefits in Rhode Island
