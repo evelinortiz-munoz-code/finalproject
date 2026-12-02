@@ -13,6 +13,8 @@ Federal disruptions and legislation considerably impact food access for Rhode Is
 
 Because SNAP benefits are spent at local grocers and retailers, the loss also reduces local economic activity. It places more demand on food pantries and charitable networks that are already stretched. These trends point to the need for state-level measures that protect food access, especially for the communities most affected by SNAP loss. Without intervention, communities that lose SNAP benefits, including low-income families, seniors, and people with disabilities, will face growing gaps in food access. The state government has tools to respond. It could supplement benefits, ease administrative barriers to enrollment, and fund local food access programs. 
 
+**National Conference of State Legislatures: 2026 SNAP and Food Security Legislative Trends Report**
+
 <img width="1116" height="1102" alt="image" src="https://github.com/user-attachments/assets/ec615bd2-9766-4862-acf2-1fe313ac1a69" />
 
 
