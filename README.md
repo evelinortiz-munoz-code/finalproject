@@ -1,7 +1,9 @@
 **[View the project site](https://evelinortiz-munoz-code.github.io/finalproject/)**
 
 # Problem Definition
-The rise of food insecurity in Rhode Island is projected to worsen amidst rising grocery prices and federal policy cuts to SNAP. 
+The rise of food insecurity in Rhode Island is projected to worsen amidst rising grocery prices and federal policy cuts to SNAP. Rhode Island is experiencing a persistent upward trend in food insecurity. According to the Rhode Island Community Food Bank's 2025 Report, food insecurity affects one in three Rhode Island households, remaining significantly higher than pre-pandemic levels. Federal disruptions considerably impact provisional food access. 
+
+Between July 2025 and August 2026, SNAP participation has dropped by 18.5% or around 26,000 participants. 
 	
 	Audience: Rhode Island stakeholders and policymakers
 	1st proposed data source: https://fred.stlouisfed.org/series/BRRI44M647NCEN
@@ -9,6 +11,8 @@ The rise of food insecurity in Rhode Island is projected to worsen amidst rising
 	Intended product: Decision Memo
 
 # Background Summary 
+Federal disruptions and legislation considerably impact food access for Rhode Islanders. During the federal government shutdown in November 2025, more than 102,000 Rhode Islanders sought food assistance from the Rhode Island Community Food Bank
+
 ## Key Federal Legislation
 
 
