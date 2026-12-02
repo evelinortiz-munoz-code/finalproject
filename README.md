@@ -53,7 +53,7 @@ Note: USDA has cancelled their collection of food insecurity data, follow up wit
 - Minimizes monetary costs
 - Minimizes food access disparities
 
-## Option #1: State-Funded SNAP Supplement
+## Option 1: State-Funded SNAP Supplement
 
 ## Option 2: Strengthen Enrollment, Retention, and Access to Existing Benefits
 
