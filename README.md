@@ -48,12 +48,16 @@ Note: USDA has cancelled their collection of food insecurity data, follow up wit
 # Policy Options
 
 ## Criteria
+- Maximizes food access 
+- Minimizes administrative cost
+- Minimizes monetary costs
+- Minimizes food access disparities
 
-# Option #1
+## Option #1: State-Funded SNAP Supplement
 
-# Option 2
+## Option 2: Strengthen Enrollment, Retention, and Access to Existing Benefits
 
-# Option 3
+## Option 3: Expand Local Food Access Through Food Banks, Pantries, and Healthy Food Incentives
 
 # Recommendation
 
