@@ -1,17 +1,17 @@
 **[View the project site](https://evelinortiz-munoz-code.github.io/finalproject/)**
 
 # Problem Definition
-The rise of food insecurity in Rhode Island is projected to worsen amidst rising grocery prices and federal policy cuts to SNAP. Rhode Island is experiencing a persistent upward trend in food insecurity. According to the Rhode Island Community Food Bank's 2025 Report, food insecurity affects one in three Rhode Island households, remaining significantly higher than pre-pandemic levels. Federal disruptions considerably impact provisional food access. 
-
-Between July 2025 and August 2026, SNAP participation has dropped by 18.5% or around 26,000 participants. 
+The rise of food insecurity in Rhode Island is projected to worsen amidst rising grocery prices and federal policy cuts to SNAP. Rhode Island is experiencing a persistent upward trend in food insecurity. According to the Rhode Island Community Food Bank's 2025 Report, food insecurity affects one in three Rhode Island households, and remains higher than pre-pandemic levels. Between July 2025 and August 2026, SNAP participation has dropped by 18.5% or around 26,000 participants, roughly translating to almost $6 million dollars a month statewide. 
 	
-	Audience: Rhode Island stakeholders and policymakers
-	1st proposed data source: https://fred.stlouisfed.org/series/BRRI44M647NCEN
-	2nd proposed data source: https://www.ers.usda.gov/data-products/food-access-research-atlas/mapping-tools/large-retailer-access-map
-	Intended product: Decision Memo
+Audience: Executive Office of Health and Human Services
+
 
 # Background Summary 
-Federal disruptions and legislation considerably impact food access for Rhode Islanders. During the federal government shutdown in November 2025, more than 102,000 Rhode Islanders sought food assistance from the Rhode Island Community Food Bank
+Federal disruptions and legislation considerably impact food access for Rhode Islanders. During the federal government shutdown in November 2025, more than 102,000 Rhode Islanders sought food assistance from the Rhode Island Community Food Bank. HR1 has implemented the following provisions: 
+
+- Administrative cost share rises from 50% to 75% state, starting FY2027 (Oct. 1, 2026)
+- State share of benefit costs by payment error rate: 0% (under 6%), 5% (6–7.99%), 10% (8–9.99%), 15% (10%+), starting FY2028
+- Wider work requirements and narrower eligibility for some noncitizens and exemption groups
 
 ## Key Federal Legislation
 
