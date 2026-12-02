@@ -7,15 +7,14 @@ Audience: Executive Office of Health and Human Services
 
 
 # Background Summary 
-Federal disruptions and legislation considerably impact food access for Rhode Islanders. During the federal government shutdown in November 2025, more than 102,000 Rhode Islanders sought food assistance from the Rhode Island Community Food Bank. HR1 has implemented the following provisions: 
+Federal disruptions and legislation considerably impact food access for Rhode Islanders. During the federal government shutdown in November 2025, more than 102,000 Rhode Islanders sought food assistance from the Rhode Island Community Food Bank. 
+
+## Key Federal Legislation
+HR1 has implemented the following provisions: 
 
 - Administrative cost share rises from 50% to 75% state, starting FY2027 (Oct. 1, 2026)
 - State share of benefit costs by payment error rate: 0% (under 6%), 5% (6–7.99%), 10% (8–9.99%), 15% (10%+), starting FY2028
 - Wider work requirements and narrower eligibility for some noncitizens and exemption groups
-
-## Key Federal Legislation
-
-
 
 # Data Section
 
