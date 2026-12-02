@@ -37,7 +37,7 @@ Food Insecurity in Rhode Island 2024
 
 Note: USDA has cancelled their collection of food insecurity data, follow up with Feeding 
 
-# SHORT TEXT ANALYSIS ASSIGNMENT 10/29
+# Short Text Analysis Assignment 10/29
 - Selected 25 documents on food access and SNAP benefits in Rhode Island
 - Coded the 25 documents by hand and categorized them by publisher type 
 - Dictionary method: made keyword lists for each category so that agent coded the documents accordingly 
