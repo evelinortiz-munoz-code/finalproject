@@ -54,8 +54,7 @@ Note: USDA has cancelled their collection of food insecurity data, follow up wit
 
 ## Criteria
 - Maximizes food access 
-- Minimizes administrative cost
-- Minimizes monetary costs
+- Minimizes government/administrative cost
 - Minimizes food access disparities
 
 ## Option 1: State-Funded SNAP Supplement
@@ -63,8 +62,6 @@ Note: USDA has cancelled their collection of food insecurity data, follow up wit
 ## Option 2: Strengthen Enrollment, Retention, and Access to Existing Benefits
 
 ## Option 3: Expand Local Food Access Through Food Banks, Pantries, and Healthy Food Incentives
-
-# Recommendation
 
 # Short Text Analysis Assignment 10/29
 - Selected 25 documents on food access and SNAP benefits in Rhode Island
