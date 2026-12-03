@@ -1,5 +1,8 @@
 **[View the project site](https://evelinortiz-munoz-code.github.io/finalproject/)**
 
+Hi this is Prof. Zhang
+
+
 # Problem Definition
 Food insecurity in Rhode Island has risen steadily and persistently remains above pre-pandemic levels. According to the Rhode Island Community Food Bank's 2025 Report, food insecurity affects one in three Rhode Island households, and remains higher than pre-pandemic levels (Rhode Island Community Food Bank, 2025). Between July 2025 and August 2026, Rhode Island's SNAP participation fell by 18.5%, or about 26,000 participants. This is roughly $6 million less in food benefits each month statewide (Brown Daily Herald, 2026). With food insecurity in Rhode Island projected to worsen amid rising grocery prices and federal cuts to SNAP, the state government should pursue measures that protect food access, particularly for communities affected by SNAP loss. 
 	
