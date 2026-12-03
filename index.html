@@ -57,6 +57,19 @@
   .filters button { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
   .filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .note { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+  .prose { max-width: 72ch; }
+  .prose p { margin: 0 0 14px; }
+  .trend { display: flex; align-items: flex-end; gap: 3px; height: 210px; border-bottom: 1px solid var(--line); }
+  .trend .col { flex: 1; display: flex; flex-direction: column-reverse; height: 100%; justify-content: flex-start; }
+  .trend .seg.low { background: var(--ri); }
+  .trend .seg.vlow { background: var(--bad); }
+  .years { display: flex; gap: 3px; font-size: .72rem; color: var(--muted); margin-top: 4px; }
+  .years span { flex: 1; text-align: center; white-space: nowrap; overflow: visible; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .callout { border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; padding: 12px 16px; margin-top: 18px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .callout h4 { margin: 0 0 6px; font-size: 1rem; }
+  .callout ul { margin: 0; padding-left: 20px; }
   ul.plain { padding-left: 20px; margin: 0; }
   ul.plain li { margin-bottom: 8px; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bottom: 48px; }
@@ -72,12 +85,52 @@
 </header>
 
 <nav aria-label="Sections"><div class="wrap">
+  <a href="#background">Background</a>
   <a href="#news">Current News</a>
   <a href="#data">Data</a>
   <a href="#sources">Sources</a>
 </div></nav>
 
 <main>
+
+<section id="background">
+  <h2>Background</h2>
+  <p class="lede">Why food access in Rhode Island is getting harder, and what is driving it.</p>
+
+  <div class="grid">
+    <div class="card stat"><div class="n bad">1 in 3</div><div class="l">Rhode Island households food insecure, per the Rhode Island Community Food Bank 2025 report</div></div>
+    <div class="card stat"><div class="n bad">102,000+</div><div class="l">Rhode Islanders who sought emergency food help during the fall 2025 SNAP disruption, the Food Bank's highest count on record</div></div>
+    <div class="card stat"><div class="n">33% vs. 55%</div><div class="l">Food insecure white households vs. Latino households, Food Bank 2024 survey (47% for Black households)</div></div>
+    <div class="card stat"><div class="n bad">−17.4%</div><div class="l">Change in SNAP participants, June 2025 to June 2026 (USDA)</div></div>
+  </div>
+
+  <h3>A persistent upward trend</h3>
+  <div class="prose">
+    <p>Food insecurity in Rhode Island has been rising since the pandemic-era supports ended. The USDA-based series compiled by the Rhode Island Food Policy Council shows the share of households that were food insecure falling to 8.2% in 2020 and climbing to 10.6% in 2024, with very low food security, the most severe category, nearly doubling from 2.6% in 2021 to 5.1% in 2024. The Rhode Island Community Food Bank's own survey, which uses different methods and so reports higher rates, found 38% of households food insecure in 2024 and about one in three in its 2025 report, still higher than before the pandemic. The burden is uneven: the Food Bank's 2024 survey found food insecurity in 33% of white households, 47% of Black households, and 55% of Latino households. When the federal shutdown disrupted SNAP payments in fall 2025, requests for emergency food from more than 102,000 Rhode Islanders overwhelmed pantries that were already at capacity.</p>
+  </div>
+  <div class="card">
+    <div class="trend" id="trend" role="img" aria-label="Stacked bar chart of percent of Rhode Island households food insecure, 2001 to 2024. The total peaked at 15.5% in 2011, fell to 8.2% in 2020, and rose to 10.6% in 2024."></div>
+    <div class="years" id="trendYears"></div>
+    <div class="legend"><span><i style="background:var(--ri)"></i>Low food security</span><span><i style="background:var(--bad)"></i>Very low food security</span></div>
+    <p class="note">Percent of Rhode Island households, 2001–2024. Totals: 15.5% in 2011 (Great Recession peak), 8.2% in 2020, 10.6% in 2024. Source: Rhode Island Food Policy Council.</p>
+  </div>
+
+  <h3>SNAP is shrinking while costs rise</h3>
+  <div class="prose">
+    <p>SNAP is the main safety net against hunger, and it is contracting. USDA data show Rhode Island participation dropped from 141,802 people in June 2025 to 117,128 in June 2026, a loss of about 24,700 people (−17.4%), steeper than the national decline of 12.8%. Monthly benefits fell from $27.9 million to $22.7 million, about $5.2 million less each month going to Rhode Island households and local grocers. News coverage ties part of the decline to new federal requirements under the 2025 reconciliation law (H.R. 1, Public Law 119-21) that removed SNAP eligibility for thousands of people across New England. Households are absorbing this loss while grocery prices keep rising.</p>
+    <p>The state's position is also getting harder. SNAP benefits have been fully federally funded, but H.R. 1 shifts costs to states: the state share of administrative costs rises from 50% to 75% starting in federal fiscal year 2027 (October 1, 2026), and states begin paying part of benefit costs in fiscal year 2028 according to their payment error rates. Rhode Island therefore faces rising need and new recurring costs at the same time. With food insecurity projected to worsen, the state government should pursue measures that protect food access, particularly for communities affected by SNAP loss.</p>
+  </div>
+
+  <div class="callout">
+    <h4>Policy options under consideration</h4>
+    <ul>
+      <li><strong>State-funded SNAP supplement:</strong> use state funds to replace part of the lost federal benefits, targeted to the hardest-hit households.</li>
+      <li><strong>Enrollment and retention:</strong> add caseworkers, community outreach, and data matching so eligible households keep their benefits.</li>
+      <li><strong>Local food access:</strong> fund food banks, pantries, mobile markets, and produce incentives as a fast stopgap.</li>
+    </ul>
+  </div>
+  <p class="note">The H.R. 1 cost-sharing details come from a one-page summary built from NCSL, FFIS, and CBPP search results and should be checked against the law and current effective dates.</p>
+</section>
 
 <section id="news">
   <h2>Current News</h2>
@@ -137,6 +190,15 @@
 <section id="sources">
   <h2>Sources</h2>
   <p class="lede">Where the data comes from, and the 25 documents behind the news and analysis.</p>
+
+  <h3>Background sources</h3>
+  <ul class="plain">
+    <li>Rhode Island Community Food Bank. <em>2025 Report</em> (one in three households food insecure). Project file: <code>qualitative_data/Rhode Island Community Food Bank 2025 Report.pdf</code>. Also <a href="https://rifoodbank.org/2025-status-report/">2025 Status Report on Hunger</a>.</li>
+    <li>Rhode Island Food Policy Council. <em>Rhode Island Food Insecurity 2003–2024</em> (percent of households with low and very low food security). Project file: <code>docs/Rhode Island Food Insecurity 2003-2024_RIFoodPolicyCouncil.pdf</code>.</li>
+    <li><em>Food Insecurity in Rhode Island, 2019–Present</em>, project summary of Food Bank and Feeding America figures (2024 survey: 38% of households; 33% white, 47% Black, 55% Latino). Project file: <code>qualitative_data/Food_Insecurity_Rhode_Island.pdf</code>.</li>
+    <li><em>Federal Legislation That Has Reduced State SNAP Funding</em>, one-page summary of H.R. 1 (P.L. 119-21) cost-sharing, drawing on <a href="https://www.ncsl.org">NCSL</a>, <a href="https://www.ffis.org">FFIS</a>, and <a href="https://www.cbpp.org">CBPP</a>. Project file: <code>docs/SNAP_State_Funding_Legislation_OnePager.pdf</code>.</li>
+    <li>USDA Food and Nutrition Service. <a href="https://www.fna.usda.gov/pd/supplemental-nutrition-assistance-program-snap">SNAP state-level participation and benefits</a>, June 2026 (figures for participants and benefits).</li>
+  </ul>
 
   <h3>Data sources</h3>
   <div class="tablewrap"><table>
@@ -204,6 +266,19 @@
   document.getElementById("newsList").innerHTML = news.map(function (d) {
     return '<article><span class="tag">' + TYPES[d[3]] + '</span><h4><a href="' + esc(d[6]) + '">' + esc(d[1]) + '</a></h4>' +
       '<p>' + esc(d[7]) + '</p><div class="meta"><span>' + esc(d[2]) + '</span><span>' + esc(d[4]) + '</span></div></article>';
+  }).join("");
+
+  // Food insecurity trend, RI Food Policy Council: [year, low food security %, very low food security %]
+  var TREND = [[2001,6.2,2.5],[2002,6.7,3.4],[2003,7.5,3.6],[2004,7.9,4.2],[2005,8.3,4.1],[2006,7.6,3.7],[2007,7.0,3.9],[2008,7.5,4.2],
+    [2009,8.3,5.4],[2010,8.8,5.9],[2011,9.5,6.0],[2012,9.9,5.5],[2013,9.8,4.6],[2014,8.0,4.7],[2015,6.8,5.0],[2016,6.7,6.1],
+    [2017,6.8,5.6],[2018,6.3,4.7],[2019,6.0,3.1],[2020,5.3,2.9],[2021,5.8,2.6],[2022,5.6,3.0],[2023,5.4,4.3],[2024,5.5,5.1]];
+  document.getElementById("trend").innerHTML = TREND.map(function (t) {
+    var total = (t[1] + t[2]).toFixed(1);
+    return '<div class="col" title="' + t[0] + ': ' + total + '% (low ' + t[1] + '%, very low ' + t[2] + '%)">' +
+      '<div class="seg low" style="height:' + (t[1] / 16 * 100) + '%"></div><div class="seg vlow" style="height:' + (t[2] / 16 * 100) + '%"></div></div>';
+  }).join("");
+  document.getElementById("trendYears").innerHTML = TREND.map(function (t) {
+    return '<span>' + (t[0] % 4 === 0 ? t[0] : '') + '</span>';
   }).join("");
 
   // Bar chart
