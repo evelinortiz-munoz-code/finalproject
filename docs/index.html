@@ -23,6 +23,7 @@
   header p { margin: 0; max-width: 62ch; opacity: .92; }
   nav { position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); z-index: 5; }
   nav .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; }
+  nav .wrap { overflow-x: auto; } nav a { white-space: nowrap; }
   nav a { padding: 12px 14px; text-decoration: none; color: var(--ink); font-weight: 600; border-bottom: 3px solid transparent; }
   nav a:hover, nav a:focus-visible { border-bottom-color: var(--accent); }
   section { padding: 36px 0 8px; scroll-margin-top: 48px; }
@@ -76,6 +77,13 @@
   @media (max-width: 520px) { .bar { grid-template-columns: 90px 1fr 56px; } nav a { padding: 12px 10px; } }
   details.methods { margin-top: 18px; } details.methods summary { cursor: pointer; font-weight: 600; } details.methods ol { margin: 8px 0 0; padding-left: 22px; } details.methods li { margin-bottom: 6px; max-width: 72ch; }
   #monthly svg { width: 100%; height: auto; display: block; } #monthly text { fill: var(--muted); font-size: 11px; } #monthly .val { fill: var(--ink); font-weight: 700; }
+  .rate { display: inline-block; padding: 2px 9px; border-radius: 6px; font-weight: 600; font-size: .85rem; white-space: nowrap; }
+  .rate.g { background: #d6ecd9; color: #1b3a22; } .rate.m { background: #fdeec7; color: #4a3a0c; } .rate.p { background: #f6d5cf; color: #5a1f14; }
+  @media (prefers-color-scheme: dark) { .rate.g { background: #254a2d; color: #dff3e2; } .rate.m { background: #4d4020; color: #fbf0cf; } .rate.p { background: #502a24; color: #fadcd6; } }
+  .opt { margin-top: 22px; } .opt h3 { margin-top: 0; } .opt .tag { margin-bottom: 6px; }
+  .opt h4 { margin: 16px 0 6px; font-size: .95rem; } .opt ul { margin: 0; padding-left: 20px; } .opt li { margin-bottom: 6px; }
+  .opt table td:nth-child(2) { white-space: nowrap; } .opt table td:nth-child(1) { white-space: nowrap; }
+  .bottom { border-left: 4px solid var(--accent); background: var(--bg); padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -88,6 +96,7 @@
 
 <nav aria-label="Sections"><div class="wrap">
   <a href="#background">Background</a>
+  <a href="#policy-options">Policy Options</a>
   <a href="#news">Current News</a>
   <a href="#data">Data</a>
   <a href="#analysis">Analysis</a>
@@ -133,6 +142,122 @@
     </ul>
   </div>
   <p class="note">The H.R. 1 cost-sharing details come from a one-page summary built from NCSL, FFIS, and CBPP search results and should be checked against the law and current effective dates.</p>
+</section>
+
+<section id="policy-options">
+  <h2>Policy Options</h2>
+  <p class="lede">Three ways Rhode Island could respond to rising food insecurity amid federal SNAP changes, as laid out in the project's one-page option briefs. Ratings are the author's judgment, not scored data.</p>
+
+  <div class="tablewrap"><table>
+    <thead><tr><th>Criterion</th><th>1. State SNAP supplement</th><th>2. Enrollment &amp; retention</th><th>3. Local food access</th></tr></thead>
+    <tbody>
+      <tr><td>Minimizes government and administrative costs</td><td><span class="rate p">Low</span></td><td><span class="rate g">Medium to high</span></td><td><span class="rate m">Medium</span></td></tr>
+      <tr><td>Maximizes food access</td><td><span class="rate g">High</span></td><td><span class="rate m">Medium</span></td><td><span class="rate m">Medium</span></td></tr>
+      <tr><td>Minimizes food access disparities</td><td><span class="rate g">High if targeted, medium if broad</span></td><td><span class="rate m">Medium</span></td><td><span class="rate m">Medium</span></td></tr>
+      <tr><td>Speed of impact</td><td><span class="rate m">Medium to high</span></td><td><span class="rate m">Medium</span></td><td><span class="rate g">High</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Green = favorable, yellow = middling, red = unfavorable on that criterion. Rationales are in each option below.</p>
+
+  <div class="card opt" id="option1">
+    <span class="tag">Option 1</span>
+    <h3>State-Funded SNAP Supplement and Backfill</h3>
+    <h4>What it would involve</h4>
+    <p>Rhode Island would use state funds to replace part of the SNAP benefits lost under the federal changes. Between July 2025 and August 2026, SNAP participation fell by 18.5% (about 26,000 participants), a loss of roughly $6 million a month statewide. The state would appropriate money through the budget and deliver it through the existing EBT system run by the Department of Human Services (DHS). The program could take several forms, alone or combined:</p>
+    <ul>
+      <li><strong>Backfill for households that lost eligibility,</strong> such as people affected by the new work requirements or immigrant eligibility changes, with priority for those with the least ability to cope.</li>
+      <li><strong>Benefit top-ups</strong> for households whose federal allotments were reduced, such as seniors, people with disabilities, and families with children.</li>
+      <li><strong>A state minimum benefit,</strong> so no enrolled household receives only a token amount.</li>
+    </ul>
+    <p>Key design decisions are who qualifies, whether funding is capped or open-ended, and how to use existing DHS systems to limit new administrative work.</p>
+    <h4>What other states have done</h4>
+    <ul>
+      <li><strong>California</strong> (California Food Assistance Program) and <strong>Minnesota</strong> (Minnesota Food Assistance Program) pay for food benefits for certain immigrants who are not eligible for federal SNAP.</li>
+      <li><strong>Washington</strong> (Food Assistance Program for Legal Immigrants), <strong>Illinois</strong>, and <strong>New York</strong> run similar state-funded programs for non-citizens.</li>
+      <li><strong>Several states</strong> used state emergency funds to cover SNAP benefits or fund food banks during the 2025 federal government shutdown, showing states can act quickly. These were short-term measures.</li>
+    </ul>
+    <p class="note">No state has fully replaced the 2025 federal SNAP cuts. Costs rise quickly, so most states have targeted specific groups.</p>
+    <h4>Weighing the option</h4>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Criterion</th><th>Rating</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Minimizes government and administrative costs</td><td><span class="rate p">Low</span></td><td>The most expensive of the three options. A full backfill needs a recurring appropriation of up to about $6 million a month (about $72 million a year) and is vulnerable to future budget cuts. Using existing EBT infrastructure keeps administrative costs modest, and capping eligibility or benefit levels would lower the cost.</td></tr>
+        <tr><td>Maximizes food access</td><td><span class="rate g">High</span></td><td>Restores purchasing power directly and lets households choose their own food. It also supports local grocers and the state economy.</td></tr>
+        <tr><td>Minimizes food access disparities</td><td><span class="rate g">High if targeted, medium if broad</span></td><td>Eligibility criteria that prioritize the hardest-hit households (low-income families, seniors, people with disabilities, immigrant households) reduce disparities. A broad program spreads benefits more evenly and helps the neediest less.</td></tr>
+        <tr><td>Speed of impact</td><td><span class="rate m">Medium to high</span></td><td>Benefits could reach households within months once funded. Delays come from the legislative appropriation and from setting eligibility rules, so it is slower than an emergency measure.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="bottom"><strong>Bottom line:</strong> This option does the most to restore food access, but it costs the most and depends on a long-term funding commitment. Narrow targeting would improve its cost and equity trade-offs.</div>
+    <p class="note">The $72 million figure is $6 million multiplied by 12 months, not a budget estimate. See the <a href="#analysis">Analysis</a> section for a data-based cost range. <a href="Option1_State_SNAP_Supplement_OnePager.pdf">Original one-pager (PDF)</a></p>
+  </div>
+
+  <div class="card opt" id="option2">
+    <span class="tag">Option 2</span>
+    <h3>Strengthen Enrollment, Retention, and Access</h3>
+    <h4>What it would involve</h4>
+    <p>Rhode Island would invest in the systems that connect eligible residents to benefits they can still receive. Between July 2025 and August 2026, SNAP participation fell by 18.5% (about 26,000 participants). Some of those who dropped off may still be eligible and lost benefits because of paperwork, long processing times, or confusion about the new rules. The state would act on several fronts:</p>
+    <ul>
+      <li><strong>Administrative capacity at DHS:</strong> more caseworkers, shorter application and recertification processing times, and simpler notices and online tools.</li>
+      <li><strong>Community-based help:</strong> funding for community organizations and food banks to provide multilingual outreach and help residents document exemptions from the new work requirements.</li>
+      <li><strong>Streamlined enrollment:</strong> data matching with Medicaid, school meal records, and other programs so eligible households are enrolled or recertified with less paperwork.</li>
+      <li><strong>Related access programs:</strong> for example, expanding free school meals so children's food access does not depend on SNAP.</li>
+    </ul>
+    <h4>What other states have done</h4>
+    <ul>
+      <li><strong>Many states</strong> fund SNAP outreach and application assistance through community partners, often with federal matching funds for eligible outreach costs.</li>
+      <li><strong>Several states</strong> use data matching between SNAP, Medicaid, and other programs to simplify enrollment and recertification.</li>
+      <li><strong>California, Maine, Colorado, Minnesota, Michigan, New Mexico, Vermont, and Massachusetts</strong> have adopted universal free school meals in some form.</li>
+      <li><strong>States with large backlogs</strong> have added caseworkers, call center staff, and online portals to cut processing delays.</li>
+    </ul>
+    <p class="note">These approaches are more common and less costly than state-funded benefits, and many were used before the 2025 federal changes. Evidence on how much they raise participation is mixed and depends on how well they are carried out.</p>
+    <h4>Weighing the option</h4>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Criterion</th><th>Rating</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Minimizes government and administrative costs</td><td><span class="rate g">Medium to high</span></td><td>Much cheaper than replacing benefits, and federal funds can offset part of administrative and outreach costs. It still has real costs for staffing, technology, and community grants, and results depend on sustained investment.</td></tr>
+        <tr><td>Maximizes food access</td><td><span class="rate m">Medium</span></td><td>Keeps federal benefits flowing into the state for eligible households. It does not help people who no longer qualify under federal rules, so it cannot offset the full $6 million monthly loss.</td></tr>
+        <tr><td>Minimizes food access disparities</td><td><span class="rate m">Medium</span></td><td>Multilingual, community-based outreach can reach groups facing the biggest barriers (immigrant households, seniors, people with limited internet access or English). Households that are fully ineligible stay uncovered, and those with the least capacity to navigate the system may still be missed.</td></tr>
+        <tr><td>Speed of impact</td><td><span class="rate m">Medium</span></td><td>Outreach and process changes can start within months, but hiring, system upgrades, and data-sharing agreements take longer. Benefits appear gradually, not all at once.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="bottom"><strong>Bottom line:</strong> This is the lowest-cost way to recover benefits for eligible households and the easiest to defend fiscally. It cannot help people who lost eligibility, so it works best as a base that pairs with a targeted benefit option.</div>
+    <p class="note">The share of the 26,000 who lost SNAP but remain eligible is unknown and should be estimated from DHS data. <a href="Option2_Enrollment_Retention_OnePager.pdf">Original one-pager (PDF)</a></p>
+  </div>
+
+  <div class="card opt" id="option3">
+    <span class="tag">Option 3</span>
+    <h3>Expand Local Food Access</h3>
+    <h4>What it would involve</h4>
+    <p>Rhode Island would strengthen the charitable and local food network that households turn to when SNAP benefits shrink. Between July 2025 and August 2026, SNAP participation fell by 18.5% (about 26,000 participants), and food pantries are likely to absorb much of the resulting demand. One in three Rhode Island households is already food insecure (Rhode Island Community Food Bank, 2025). The state would act on several fronts:</p>
+    <ul>
+      <li><strong>Emergency food capacity:</strong> increased state funding to the Rhode Island Community Food Bank and local pantries for food purchasing, cold storage, transportation, and distribution.</li>
+      <li><strong>Stretching grocery dollars:</strong> matching incentives that give households extra money for fresh produce at farmers' markets and grocery stores.</li>
+      <li><strong>Reaching underserved areas:</strong> mobile markets and distribution sites in neighborhoods with limited grocery access.</li>
+      <li><strong>Local sourcing:</strong> state procurement of Rhode Island-grown food for pantries and public programs, which also supports local farmers.</li>
+    </ul>
+    <h4>What other states have done</h4>
+    <ul>
+      <li><strong>Minnesota</strong> (Minnesota Food Shelf Program) and <strong>Washington</strong> (Emergency Food Assistance Program) provide state funds to food banks and pantries.</li>
+      <li><strong>Pennsylvania</strong> funds food purchases for its charitable food network through a state food purchase program.</li>
+      <li><strong>Massachusetts</strong> (Healthy Incentives Program) gives SNAP households extra money for fresh produce from local farms and markets. <strong>Michigan</strong> and other states run "Double Up Food Bucks"-style matching programs.</li>
+      <li><strong>Several states</strong> fund mobile markets and farm-to-food-bank purchasing to move local produce into pantries.</li>
+    </ul>
+    <p class="note">These programs are common and politically popular, and many existed before the 2025 federal changes. They are designed to add to SNAP, not replace it.</p>
+    <h4>Weighing the option</h4>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Criterion</th><th>Rating</th><th>Rationale</th></tr></thead>
+      <tbody>
+        <tr><td>Minimizes government and administrative costs</td><td><span class="rate m">Medium</span></td><td>Costs are lower than a benefit backfill and can be scaled up or down. Food banks and pantries already have the distribution infrastructure, so the state does not need to build new systems. Food purchases and incentive matches are still recurring costs.</td></tr>
+        <tr><td>Maximizes food access</td><td><span class="rate m">Medium</span></td><td>Provides food to people who lost SNAP and to those the other options miss. Charitable food cannot match the scale of SNAP, and pantry access depends on hours, transportation, and food choice.</td></tr>
+        <tr><td>Minimizes food access disparities</td><td><span class="rate m">Medium</span></td><td>Mobile markets and pantry funding can target low-access neighborhoods and households with no other options. Pantries can carry stigma, and uneven pantry coverage across the state may leave some areas underserved.</td></tr>
+        <tr><td>Speed of impact</td><td><span class="rate g">High</span></td><td>The fastest option. Funding can flow quickly through existing organizations, and added food can reach households within weeks.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="bottom"><strong>Bottom line:</strong> This option works quickly and reaches people the other options may miss, but it treats the symptoms more than the cause and adds to the load on nonprofits with limited capacity. It works best as a stopgap alongside a longer-term benefit or enrollment option.</div>
+    <p class="note"><a href="Option3_Local_Food_Access_OnePager.pdf">Original one-pager (PDF)</a></p>
+  </div>
+
+  <p class="note">Notes from the one-pagers: ratings are the author's judgment, not scored data. Descriptions of other states' programs are from general knowledge and should be verified against current sources, including program names, current funding, and which states have universal free school meals. The −18.5% and about 26,000 participants (July 2025 to August 2026) and the roughly $6 million a month figures come from the problem statement (Rhode Island Community Food Bank, 2025; RI Department of Human Services, 2026). They differ from the USDA June-to-June figures used elsewhere on this site (−17.4%, 24,674 participants, $5.2 million a month).</p>
 </section>
 
 <section id="news">
