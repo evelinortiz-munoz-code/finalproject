@@ -72,6 +72,9 @@
   .callout ul { margin: 0; padding-left: 20px; }
   ul.plain { padding-left: 20px; margin: 0; }
   ul.plain li { margin-bottom: 8px; }
+  #background .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 14px; }
+  #background .cards .card p, #background .card.prose p { margin: 0; font-size: .96rem; }
+  #background .card.prose { max-width: none; margin-bottom: 14px; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bottom: 48px; }
   @media (max-width: 520px) { .bar { grid-template-columns: 90px 1fr 56px; } nav a { padding: 12px 10px; } }
 </style>
@@ -105,9 +108,7 @@
   </div>
 
   <h3>A persistent upward trend</h3>
-  <div class="prose">
-    <p>Food insecurity in Rhode Island has been rising since the pandemic-era supports ended. The USDA-based series compiled by the Rhode Island Food Policy Council shows the share of households that were food insecure falling to 8.2% in 2020 and climbing to 10.6% in 2024, with very low food security, the most severe category, nearly doubling from 2.6% in 2021 to 5.1% in 2024. The Rhode Island Community Food Bank's own survey, which uses different methods and so reports higher rates, found 38% of households food insecure in 2024 and about one in three in its 2025 report, still higher than before the pandemic. The burden is uneven: the Food Bank's 2024 survey found food insecurity in 33% of white households, 47% of Black households, and 55% of Latino households. When the federal shutdown disrupted SNAP payments in fall 2025, requests for emergency food from more than 102,000 Rhode Islanders overwhelmed pantries that were already at capacity.</p>
-  </div>
+  <div class="card prose"><p>Food insecurity in Rhode Island has been rising since the pandemic-era supports ended. The USDA-based series compiled by the Rhode Island Food Policy Council shows the share of households that were food insecure falling to 8.2% in 2020 and climbing to 10.6% in 2024, with very low food security, the most severe category, nearly doubling from 2.6% in 2021 to 5.1% in 2024. The Rhode Island Community Food Bank's own survey, which uses different methods and so reports higher rates, found 38% of households food insecure in 2024 and about one in three in its 2025 report, still higher than before the pandemic. The burden is uneven: the Food Bank's 2024 survey found food insecurity in 33% of white households, 47% of Black households, and 55% of Latino households. When the federal shutdown disrupted SNAP payments in fall 2025, requests for emergency food from more than 102,000 Rhode Islanders overwhelmed pantries that were already at capacity.</p></div>
   <div class="card">
     <div class="trend" id="trend" role="img" aria-label="Stacked bar chart of percent of Rhode Island households food insecure, 2001 to 2024. The total peaked at 15.5% in 2011, fell to 8.2% in 2020, and rose to 10.6% in 2024."></div>
     <div class="years" id="trendYears"></div>
@@ -116,9 +117,9 @@
   </div>
 
   <h3>SNAP is shrinking while costs rise</h3>
-  <div class="prose">
-    <p>SNAP is the main safety net against hunger, and it is contracting. USDA data show Rhode Island participation dropped from 141,802 people in June 2025 to 117,128 in June 2026, a loss of about 24,700 people (−17.4%), steeper than the national decline of 12.8%. Monthly benefits fell from $27.9 million to $22.7 million, about $5.2 million less each month going to Rhode Island households and local grocers. News coverage ties part of the decline to new federal requirements under the 2025 reconciliation law (H.R. 1, Public Law 119-21) that removed SNAP eligibility for thousands of people across New England. Households are absorbing this loss while grocery prices keep rising.</p>
-    <p>The state's position is also getting harder. SNAP benefits have been fully federally funded, but H.R. 1 shifts costs to states: the state share of administrative costs rises from 50% to 75% starting in federal fiscal year 2027 (October 1, 2026), and states begin paying part of benefit costs in fiscal year 2028 according to their payment error rates. Rhode Island therefore faces rising need and new recurring costs at the same time. With food insecurity projected to worsen, the state government should pursue measures that protect food access, particularly for communities affected by SNAP loss.</p>
+  <div class="cards">
+    <div class="card"><p>SNAP is the main safety net against hunger, and it is contracting. USDA data show Rhode Island participation dropped from 141,802 people in June 2025 to 117,128 in June 2026, a loss of about 24,700 people (−17.4%), steeper than the national decline of 12.8%. Monthly benefits fell from $27.9 million to $22.7 million, about $5.2 million less each month going to Rhode Island households and local grocers. News coverage ties part of the decline to new federal requirements under the 2025 reconciliation law (H.R. 1, Public Law 119-21) that removed SNAP eligibility for thousands of people across New England. Households are absorbing this loss while grocery prices keep rising.</p></div>
+    <div class="card"><p>The state's position is also getting harder. SNAP benefits have been fully federally funded, but H.R. 1 shifts costs to states: the state share of administrative costs rises from 50% to 75% starting in federal fiscal year 2027 (October 1, 2026), and states begin paying part of benefit costs in fiscal year 2028 according to their payment error rates. Rhode Island therefore faces rising need and new recurring costs at the same time. With food insecurity projected to worsen, the state government should pursue measures that protect food access, particularly for communities affected by SNAP loss.</p></div>
   </div>
 
   <div class="callout">
