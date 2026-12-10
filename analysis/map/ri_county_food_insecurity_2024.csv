@@ -1,0 +1,6 @@
+"FIPS","County","Year","FoodInsecurityRate","FoodInsecurePersons","BlackRate","HispanicRate","WhiteNonHispRate","SnapThresholdPctFPL","PctFI_AtOrBelowSnapThreshold","PctFI_AboveSnapThreshold","ChildFoodInsecurityRate","FoodInsecureChildren","CostPerMeal","WeeklyDollarsNeeded","AnnualFoodBudgetShortfall"
+"44001","Bristol","2024","9.4","4750",,"14","8","185","33","67","11.6","1040","4.74","29.65","4273000"
+"44003","Kent","2024","10.9","18690","24","14","9","185","48","52","13.8","4260","3.88","24.3","13779000"
+"44005","Newport","2024","10.6","8940","39","19","9","185","39","61","17.6","2380","4.48","28.01","7596000"
+"44007","Providence","2024","15.5","103110","32","22","11","185","58","42","20.8","27860","4.17","26.11","81667000"
+"44009","Washington","2024","8.3","10830",,"17","7","185","43","57","10.8","2160","4.33","27.08","8897000"

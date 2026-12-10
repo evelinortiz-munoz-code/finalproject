@@ -84,6 +84,8 @@
   .opt h4 { margin: 16px 0 6px; font-size: .95rem; } .opt ul { margin: 0; padding-left: 20px; } .opt li { margin-bottom: 6px; }
   .opt table td:nth-child(2) { white-space: nowrap; } .opt table td:nth-child(1) { white-space: nowrap; }
   .bottom { border-left: 4px solid var(--accent); background: var(--bg); padding: 10px 14px; border-radius: 0 8px 8px 0; margin-top: 14px; }
+  .mapframe { width: 100%; height: 780px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  @media (max-width: 700px) { .mapframe { height: 1120px; } }
 </style>
 </head>
 <body>
@@ -207,7 +209,7 @@
 
 <section id="analysis">
   <h2>Analysis: State-Funded SNAP Backfill</h2>
-  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series. Preliminary: Options 2 and 3 have not been analyzed yet.</p>
+  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series, plus county-level food insecurity from Feeding America. Preliminary: Options 2 and 3 have not been analyzed yet.</p>
 
   <div class="grid">
     <div class="card stat"><div class="n bad">24,674</div><div class="l">Participants lost, June 2025 to June 2026</div></div>
@@ -248,6 +250,16 @@
     </ul>
   </div>
 
+  <h3>Food insecurity by county, 2024</h3>
+  <p class="lede" style="margin-bottom:12px">Where food insecurity is concentrated across Rhode Island's five counties, from Feeding America's Map the Meal Gap (2024 data, the most recent available).</p>
+  <iframe class="mapframe" src="county_food_insecurity_map.html" title="Interactive map of food insecurity by Rhode Island county, 2024" loading="lazy"></iframe>
+  <ul class="plain" style="margin-top:12px">
+    <li><strong>Providence County is the center of need:</strong> a 15.5% food insecurity rate (the highest in the state) and about 70% of Rhode Island's 146,320 food insecure people (103,110).</li>
+    <li><strong>Child food insecurity is highest in Providence (20.8%) and Newport (17.6%),</strong> even though Newport's overall rate is middling (10.6%).</li>
+    <li><strong>Who SNAP-based options can reach varies by county:</strong> 42% of Providence's food insecure people have incomes above the SNAP limit, compared with 67% in Bristol, 61% in Newport, and 57% in Washington. In those counties, SNAP-based options reach fewer of the people in need, which strengthens the case for local food access (Option 3).</li>
+  </ul>
+  <p class="note">County values are Feeding America's modeled estimates and carry more uncertainty than state values. They predate the 2025–26 SNAP cuts, so they show the starting point, not how the cuts changed food insecurity. County SNAP participation data are not in the project files, so this analysis cannot yet show which counties lost the most SNAP participants. <a href="county_food_insecurity_map.html">Open the map and county table on its own page</a>.</p>
+
   <details class="methods">
     <summary>Methods, simplified</summary>
     <ol>
@@ -256,6 +268,7 @@
       <li><strong>Look at timing:</strong> plot RI by month and the month-to-month change to see whether the drop is gradual or a step.</li>
       <li><strong>Split the loss:</strong> people lost × the June 2025 average benefit gives the caseload effect; the drop in average benefit × remaining people gives the rest.</li>
       <li><strong>Price the backfill:</strong> vary the share of lost people covered (25–100%) and the share of benefit replaced (50–100%), then project 12 months ahead under two assumptions.</li>
+      <li><strong>County map:</strong> the 2024 county rows from Feeding America's Map the Meal Gap (rates, counts, SNAP-threshold shares, food budget shortfall) joined to Census county boundaries and mapped by rate.</li>
     </ol>
   </details>
   <p class="note"><a href="Option1_Analysis_Summary.pdf">Download the 3-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option1_analysis.ps1">Script</a></p>
