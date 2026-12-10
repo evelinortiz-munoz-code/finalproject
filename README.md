@@ -65,6 +65,9 @@ Compares RI against the other states (difference-in-differences style).
 - Main Takeaway: If RI fell far more than its peers, state administration (processing delays, recertification) is a likelier cause than federal rules alone. That favors Option 2.
 
 # Policy Options
+- # Option 1: State-Funded SNAP Supplement
+- # Option 2: Strengthen Enrollment, Retention, and Access to Existing Benefits
+- # Option 3: Expand Local Food Access Through Food Banks, Pantries, and Healthy Food Incentives
 
 ## Criteria
 - Maximizes food access 
@@ -72,11 +75,8 @@ Compares RI against the other states (difference-in-differences style).
 - Minimizes food access disparities
 - Speed of impact
 
-## Option 1: State-Funded SNAP Supplement
+# Use of AI
 
-## Option 2: Strengthen Enrollment, Retention, and Access to Existing Benefits
-
-## Option 3: Expand Local Food Access Through Food Banks, Pantries, and Healthy Food Incentives
 
 # Short Text Analysis Assignment 10/29
 - Selected 25 documents on food access and SNAP benefits in Rhode Island
