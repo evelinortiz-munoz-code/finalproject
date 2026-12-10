@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Option 3 Analysis Summary</title>
+<style>
+@page{size:Letter;margin:0.6in}
+:root{--ink:#191919;--ink2:#555;--grid:#e6e6e6;--axis:#9a9a9a;--hl:#257de0;--c1:#257de0;--c2:#f47230;--c3:#00b894;--s1:#84b9f3;--s2:#257de0;--s3:#0f4a96;--mute:#c9c9c9;--ref:#b3402a;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:10pt/1.4 "Segoe UI",system-ui,sans-serif}
+h1{font-size:20pt;margin:0 0 2px}h2{font-size:13pt;margin:16px 0 6px;border-bottom:2px solid var(--hl);padding-bottom:2px}h3{font-size:10.5pt;margin:12px 0 2px}
+.sub{color:var(--ink2);font-size:9.5pt;margin:0}p{margin:4px 0}ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}
+.box{background:#eef4fc;border-left:4px solid var(--hl);padding:8px 12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:6px 0}th,td{padding:4px 8px;border-bottom:1px solid var(--grid);text-align:right}th{background:#1f3a5f;color:#fff}th:first-child,td:first-child{text-align:left}
+.note{color:var(--ink2);font-size:8.5pt}.pb{break-before:page}.keep{break-inside:avoid}
+svg{width:100%;height:auto;display:block}svg text{fill:#555;font-size:12px}svg .v{fill:#191919;font-weight:600}svg .k{fill:#191919}.tip{display:none}
+</style></head><body>
+<h1>Option 3: Expand Local Food Access</h1>
+<p class="sub">Analysis summary &middot; Rhode Island &middot; Feeding America Map the Meal Gap (2019&ndash;2024), USDA SNAP data (June 2025, June 2026), and Food Bank figures from the project files</p>
+
+<div class="box"><b>Bottom line.</b> Option 3 is the only option that reaches the people SNAP can't, and that group has nearly doubled since 2019. It is fast and works as a stopgap, but at retail prices it costs as much as a SNAP backfill, so its cost advantage depends on how far the food network can stretch a dollar, which the data do not show. Pantries are also already near capacity, so added funding has to expand what they can handle.</div>
+
+<h2>Key findings</h2>
+<ol>
+<li><b>Need has grown, most among people SNAP can't reach.</b> From 2019 to 2024, food insecure people in Rhode Island's five counties rose 41% (103,990 to 146,320) and the annual food budget shortfall rose 80% ($64.7M to $116.2M). The number of food insecure people above the SNAP income limit rose 84% (36,919 to 67,834); they are 46% of the total and can be reached mainly through Option 3.</li>
+<li><b>The SNAP loss equals about 15.0M meals a year.</b> The $62.6M in lost benefits is about 15.0M meals at $4.18 a meal: 54% of the 2024 Feeding America meal gap (27.8M) and 35% of the Food Bank's own reported gap (42.2M, a different method).</li>
+<li><b>Pantries have limited room.</b> The Food Bank's member agencies served about 84,400 people a month in 2024, and requests hit a record of over 102,000 in fall 2025. If half of the 24,674 lost SNAP participants turned to pantries, monthly clients would rise 14.6% (to about 96,700). It would take about 71% of them to reach the record.</li>
+<li><b>Cost depends on how far food dollars stretch.</b> Replacing 50% of lost SNAP meals costs $31.3M a year at retail prices (the same as a backfill of that size), $15.7M if food stretches 2x, and $10.4M at 3x. Option 3 beats a backfill on cost per meal only if the food network gets more food per dollar than retail. That figure is not in the data.</li>
+<li><b>County targeting changes with the rule.</b> Providence has 70.5% of food insecure people and 73.9% of food insecure children, but 63.8% of the people above the SNAP limit. Allocating $10M by that last measure sends Providence about $6.4M instead of $7.0M, with more going to Kent, Washington, Newport, and Bristol.</li>
+</ol>
+
+<h2>Methods, simplified</h2>
+<ol>
+<li><b>Track need over time.</b> Sum the five counties' Feeding America estimates for 2019&ndash;2024: food insecure people, food budget shortfall, and people above the SNAP income limit.</li>
+<li><b>Convert the SNAP loss to meals.</b> Lost benefits ($5.2M a month, $62.6M a year) divided by the 2024 average cost per meal ($4.18).</li>
+<li><b>Test pantry strain.</b> Assume 10&ndash;100% of the 24,674 lost participants turn to pantries and compare with the Food Bank's 2024 monthly clients (84,400) and the 2025 record (102,000).</li>
+<li><b>Test cost.</b> Price replacing 25%, 50%, or 100% of lost SNAP meals at retail cost and at 2x and 3x food stretch.</li>
+<li><b>Compare allocation rules.</b> Split a hypothetical $10M by food insecure people, food insecure children, or people above the SNAP limit.</li>
+</ol>
+<h3>Data used</h3>
+<ul>
+<li><b>Feeding America, Map the Meal Gap (2019&ndash;2024), county sheets.</b> Food insecure people and children, share above the SNAP income limit (185% of poverty), annual food budget shortfall, and cost per meal for each Rhode Island county. Modeled estimates.</li>
+<li><b>USDA SNAP participants and benefits, June 2025 and June 2026</b> (state tables, data as of September 11, 2026). Used for the 24,674 lost participants and the $5.2M a month in lost benefits.</li>
+<li><b>Rhode Island Community Food Bank figures</b> (84,400 clients a month in 2024, over 102,000 requests in fall 2025, a 42.2M-meal gap in 2024), as summarized in the project file <i>Food Insecurity in Rhode Island, 2019&ndash;Present</i>. Not independently verified; the full Food Bank report could not be read for this analysis.</li>
+<li><b>Assumptions, not data:</b> the share of lost SNAP participants who turn to pantries (10&ndash;100%) and how far food dollars stretch (1x to 3x retail).</li>
+</ul>
+<p class="note">Reproduce with <code>scripts/option3_scripts/option3_analysis.ps1</code>; outputs are in <code>analysis/option3/</code>.</p>
+
+<h2>Charts</h2>
+<div class="keep"><h3>1. Need has grown, most among people SNAP can't reach (index, 2019 = 100)</h3><div id="c1"></div><p class="note">Five counties summed; Feeding America modeled estimates.</p></div>
+<div class="keep"><h3>2. Pressure on pantries if lost SNAP participants turn to them</h3><div id="c2"></div><p class="note">The share who turn to pantries is an assumption. Baseline and record are Food Bank figures from the project files, not independently verified.</p></div>
+<div class="keep"><h3>3. What replacing lost SNAP meals could cost</h3><div id="c3"></div><p class="note">How far food dollars stretch is an assumption. At 1x the cost equals a SNAP backfill of the same size.</p></div>
+<div class="keep"><h3>4. Where a $10M appropriation would go, by allocation rule</h3><div id="c4"></div></div>
+
+<table class="keep"><tr><th>County (2024)</th><th>Food insecure people</th><th>Share by people</th><th>Share by children</th><th>Share above SNAP limit</th><th>$10M by above-limit rule</th></tr>
+<tr><td>Providence</td><td>103,110</td><td>70.5%</td><td>73.9%</td><td>63.8%</td><td>$6.38M</td></tr>
+<tr><td>Kent</td><td>18,690</td><td>12.8%</td><td>11.3%</td><td>14.3%</td><td>$1.43M</td></tr>
+<tr><td>Washington</td><td>10,830</td><td>7.4%</td><td>5.7%</td><td>9.1%</td><td>$0.91M</td></tr>
+<tr><td>Newport</td><td>8,940</td><td>6.1%</td><td>6.3%</td><td>8.0%</td><td>$0.80M</td></tr>
+<tr><td>Bristol</td><td>4,750</td><td>3.2%</td><td>2.8%</td><td>4.7%</td><td>$0.47M</td></tr></table>
+<p class="note">Full allocation and scenario tables are in <code>analysis/option3/</code>. Feeding America computes each county's meal gap as a fixed number of meals per food insecure person (about 190 a year), so allocating by meal gap is the same as allocating by people and is not shown separately.</p>
+
+<h2 class="keep">Limits and next steps</h2>
+<ul>
+<li><b>How far food dollars stretch.</b> The food network's cost per meal compared with retail is the key missing number; the Food Bank could supply it.</li>
+<li><b>Food Bank figures are secondhand.</b> They come from a project summary document, not the full report, and the Food Bank's meal-gap method differs from Feeding America's.</li>
+<li><b>No neighborhood-level data.</b> All five counties are classified metro, so the county data cannot show rural or neighborhood access gaps. Siting mobile markets needs tract-level data such as the USDA Food Access Research Atlas, which is not in the project files.</li>
+<li><b>Who turns to pantries is unknown.</b> Pantry use among former SNAP participants and pantry capacity limits (hours, storage, transportation) would sharpen the pantry-strain scenarios.</li>
+<li><b>Modeled estimates.</b> Feeding America's county figures carry more uncertainty than state figures.</li>
+</ul>
+<script>
+const TR=/*TR*/, AB=/*AB*/, AL=/*AL*/;
+/*CHARTJS*/
+</script></body></html>

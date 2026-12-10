@@ -102,6 +102,7 @@
   <a href="#data">Data</a>
   <a href="#analysis">Option 1 Analysis</a>
   <a href="#analysis-option2">Option 2 Analysis</a>
+  <a href="#analysis-option3">Option 3 Analysis</a>
   <a href="#policy-options">Policy Options</a>
   <a href="#sources">Sources</a>
 </div></nav>
@@ -210,7 +211,7 @@
 
 <section id="analysis">
   <h2>Analysis: State-Funded SNAP Backfill</h2>
-  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series, plus county-level food insecurity from Feeding America. Preliminary: Option 3 has not been analyzed yet. See the Option 2 analysis below.</p>
+  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series, plus county-level food insecurity from Feeding America. See the Option 2 and Option 3 analyses below.</p>
 
   <div class="grid">
     <div class="card stat"><div class="n bad">24,674</div><div class="l">Participants lost, June 2025 to June 2026</div></div>
@@ -330,6 +331,60 @@
   <p class="note"><a href="Option2_Analysis_Summary.pdf">Download the 4-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis/option2">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option2_scripts/option2_analysis.ps1">Script</a></p>
 </section>
 
+<section id="analysis-option3">
+  <h2>Analysis: Local Food Access (Option 3)</h2>
+  <p class="lede">A quantitative look at Policy Option 3: how much need has grown, how much of the SNAP loss it would have to offset, how much strain pantries could take, and what it could cost. The pantry and cost results are scenarios that rest on stated assumptions.</p>
+
+  <div class="grid">
+    <div class="card stat"><div class="n">+84%</div><div class="l">Growth, 2019 to 2024, in food insecure people above the SNAP income limit (36,919 to 67,834), the group mainly reachable through Option 3</div></div>
+    <div class="card stat"><div class="n">15.0M meals</div><div class="l">Yearly meals the $62.6M in lost SNAP benefits represents: 54% of the 2024 Feeding America meal gap (27.8M)</div></div>
+    <div class="card stat"><div class="n">71%</div><div class="l">Share of the 24,674 lost participants who would have to turn to pantries to reach the record 102,000 monthly clients (14.6% more clients if half do)</div></div>
+    <div class="card stat"><div class="n">$31.3M vs $10.4M</div><div class="l">Yearly cost to replace half of the lost SNAP meals at retail prices versus if food stretches 3x (an assumption)</div></div>
+  </div>
+
+  <h3>Key findings</h3>
+  <ul class="plain">
+    <li><strong>Need has grown most among people SNAP can't reach.</strong> From 2019 to 2024, food insecure people in the five counties rose 41% (103,990 to 146,320) and the annual food budget shortfall rose 80% ($64.7M to $116.2M). Those above the SNAP limit rose 84% and are 46% of the total.</li>
+    <li><strong>The SNAP loss is large next to the meal gap.</strong> $62.6M a year at $4.18 a meal is about 15.0M meals: 54% of the Feeding America meal gap and 35% of the Food Bank's own reported gap (42.2M, a different method).</li>
+    <li><strong>Pantries have limited room.</strong> The Food Bank's agencies served about 84,400 people a month in 2024 and received over 102,000 requests in fall 2025. If half of the lost participants turned to pantries, clients would rise about 14.6% to about 96,700.</li>
+    <li><strong>Cost depends on how far food dollars stretch.</strong> At retail prices, replacing lost meals costs the same as a SNAP backfill of that size; it is cheaper only if the food network gets more food per dollar. That figure is not in the data.</li>
+    <li><strong>Targeting depends on the rule.</strong> Providence has 70.5% of food insecure people and 73.9% of food insecure children but 63.8% of the people above the SNAP limit. Allocating $10M by that last measure sends Providence about $6.4M instead of $7.0M.</li>
+  </ul>
+
+  <h3>Charts</h3>
+  <iframe id="o3frame" class="mapframe" style="height:2300px" src="option3_charts.html?embed" title="Charts for the Option 3 analysis: growth in need, pantry strain, replacement cost, and county allocation" loading="lazy"></iframe>
+
+  <div class="callout">
+    <h4>What this suggests for Option 3</h4>
+    <ul>
+      <li>It is the only option that reaches people above the SNAP income limit, and that group has nearly doubled since 2019. It is also the fastest to start.</li>
+      <li>It is a stopgap, not a replacement: pantries were already near a record, so added funding has to expand what they can handle (food, storage, hours, transportation).</li>
+      <li>Its cost case depends on one missing number: the food network's cost per meal compared with retail. The Food Bank could supply it.</li>
+    </ul>
+  </div>
+  <p class="note">Food Bank figures come from the project's summary document, not the full report, and were not independently verified. The share turning to pantries and the food-dollar stretch (1x to 3x) are assumptions. All five counties are metro, so county data cannot show rural or neighborhood gaps.</p>
+
+  <details class="methods">
+    <summary>Methods, simplified</summary>
+    <ol>
+      <li><strong>Track need:</strong> sum the five counties' Feeding America estimates for 2019 to 2024.</li>
+      <li><strong>Convert the loss to meals:</strong> $62.6M a year in lost benefits divided by the 2024 average cost per meal ($4.18).</li>
+      <li><strong>Test pantry strain:</strong> assume 10–100% of the 24,674 lost participants turn to pantries and compare with the Food Bank's 2024 clients (84,400) and 2025 record (102,000).</li>
+      <li><strong>Test cost:</strong> price replacing 25%, 50%, or 100% of lost meals at retail cost and at 2x and 3x food stretch.</li>
+      <li><strong>Compare allocation rules:</strong> split a hypothetical $10M by food insecure people, food insecure children, or people above the SNAP limit.</li>
+    </ol>
+    <h4 style="margin:14px 0 6px">Data used</h4>
+    <ul class="plain">
+      <li><strong>Feeding America, Map the Meal Gap (2019–2024), county sheets.</strong> Food insecure people and children, share above the SNAP income limit (185% of poverty), annual food budget shortfall, and cost per meal for each Rhode Island county. Modeled estimates.</li>
+      <li><strong>USDA SNAP participants and benefits, June 2025 and June 2026</strong> (state tables; see Sources). Used for the 24,674 lost participants and $5.2M a month in lost benefits.</li>
+      <li><strong>Rhode Island Community Food Bank figures</strong> (84,400 clients a month in 2024, over 102,000 requests in fall 2025, a 42.2M-meal gap in 2024), as summarized in the project file <em>Food Insecurity in Rhode Island, 2019–Present</em>. Not independently verified.</li>
+      <li><strong>Assumptions, not data:</strong> the share of lost participants who turn to pantries (10–100%) and how far food dollars stretch (1x to 3x retail).</li>
+    </ul>
+    <p class="note">Files behind the analysis: <code>analysis/option1_state_comparison.csv</code> and <code>analysis/map/ri_county_food_insecurity_2024.csv</code> (inputs), and <code>analysis/option3/</code> (results).</p>
+  </details>
+  <p class="note"><a href="Option3_Analysis_Summary.pdf">Download the 4-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis/option3">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option3_scripts/option3_analysis.ps1">Analysis script</a></p>
+</section>
+
 <section id="policy-options">
   <h2>Policy Options</h2>
   <p class="lede">Three ways Rhode Island could respond to rising food insecurity amid federal SNAP changes, as laid out in the project's one-page option briefs. Ratings are the author's judgment, not scored data.</p>
@@ -440,7 +495,7 @@
       </tbody>
     </table></div>
     <div class="bottom"><strong>Bottom line:</strong> This option works quickly and reaches people the other options may miss, but it treats the symptoms more than the cause and adds to the load on nonprofits with limited capacity. It works best as a stopgap alongside a longer-term benefit or enrollment option.</div>
-    <p class="note"><a href="Option3_Local_Food_Access_OnePager.pdf">Original one-pager (PDF)</a></p>
+    <p class="note">See the <a href="#analysis-option3">Option 3 analysis</a>. <a href="Option3_Local_Food_Access_OnePager.pdf">Original one-pager (PDF)</a></p>
   </div>
 
   <p class="note">Notes from the one-pagers: ratings are the author's judgment, not scored data. Descriptions of other states' programs are from general knowledge and should be verified against current sources, including program names, current funding, and which states have universal free school meals. The −18.5% is the percentage change in SNAP participants between July 2025 and August 2026 shown on the <a href="https://www.cbpp.org/research/food-assistance/states-are-rushing-to-respond-as-congress-snap-cost-shift-approaches-are">CBPP dashboard</a>. The about 26,000 fewer participants is from the same dashboard. The roughly $6 million a month in lost benefits is from the <a href="https://www.browndailyherald.com/article/how-a-proposed-usda-rule-reducing-snap-eligibility-could-impact-rhode-islanders-20261201">Brown Daily Herald</a>. These differ from the USDA June-to-June figures used elsewhere on this site (−17.4%, 24,674 participants, $5.2 million a month) because the time window and source are different.</p>
@@ -604,6 +659,7 @@
   addEventListener("message", function (e) {
     if (!e.data) return;
     if (e.data.o2h) document.getElementById("o2frame").style.height = (e.data.o2h + 4) + "px";
+    if (e.data.o3h) document.getElementById("o3frame").style.height = (e.data.o3h + 4) + "px";
     if (e.data.mapH) document.getElementById("mapframe").style.height = (e.data.mapH + 4) + "px";
   });
 </script>
