@@ -96,10 +96,10 @@
 
 <nav aria-label="Sections"><div class="wrap">
   <a href="#background">Background</a>
-  <a href="#policy-options">Policy Options</a>
   <a href="#news">Current News</a>
   <a href="#data">Data</a>
   <a href="#analysis">Analysis</a>
+  <a href="#policy-options">Policy Options</a>
   <a href="#sources">Sources</a>
 </div></nav>
 
@@ -162,6 +162,103 @@
     </ul>
   </div>
   <p class="note">The H.R. 1 cost-sharing details come from a one-page summary built from NCSL, FFIS, and CBPP search results and should be checked against the law and current effective dates.</p>
+</section>
+
+<section id="news">
+  <h2>Current News</h2>
+  <p class="lede">The most recent coverage and reports on SNAP and food access in Rhode Island, newest first, drawn from the documents collected for this project.</p>
+  <div class="news" id="newsList"></div>
+</section>
+
+<section id="data">
+  <h2>Data</h2>
+  <p class="lede">USDA SNAP state-level participation and benefits, June 2026 (initial) compared with June 2025. Data as of September 11, 2026.</p>
+
+  <div class="grid">
+    <div class="card stat"><div class="n">117,128</div><div class="l">Rhode Islanders on SNAP, June 2026</div></div>
+    <div class="card stat"><div class="n bad">−17.4%</div><div class="l">Change in participants vs. June 2025 (141,802)</div></div>
+    <div class="card stat"><div class="n">$22.7M</div><div class="l">Monthly SNAP benefits, June 2026</div></div>
+    <div class="card stat"><div class="n bad">−18.7%</div><div class="l">Change in benefits vs. June 2025 ($27.9M)</div></div>
+  </div>
+
+  <h3>Change in SNAP participants, June 2025 to June 2026</h3>
+  <div class="card"><div class="bars" id="bars" role="img" aria-label="Bar chart of percent decline in SNAP participants: Rhode Island 17.4, Massachusetts 17.6, Connecticut 15.8, United States 12.8"></div></div>
+
+  <h3>Rhode Island and neighbors</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Area</th><th class="num">Persons, Jun 2025</th><th class="num">Persons, Jun 2026</th><th class="num">Change</th><th class="num">Benefits, Jun 2026</th><th class="num">Change</th></tr></thead>
+    <tbody>
+      <tr class="ri"><td>Rhode Island</td><td class="num">141,802</td><td class="num">117,128</td><td class="num">−17.4%</td><td class="num">$22,685,256</td><td class="num">−18.7%</td></tr>
+      <tr><td>Massachusetts</td><td class="num">1,079,234</td><td class="num">889,327</td><td class="num">−17.6%</td><td class="num">$173,550,297</td><td class="num">−8.6%</td></tr>
+      <tr><td>Connecticut</td><td class="num">361,655</td><td class="num">304,528</td><td class="num">−15.8%</td><td class="num">$57,987,429</td><td class="num">−16.0%</td></tr>
+      <tr><td>United States</td><td class="num">41,678,341</td><td class="num">36,352,716</td><td class="num">−12.8%</td><td class="num">$6,781,046,574</td><td class="num">−13.0%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Rhode Island's May-to-June 2026 drop (−4.4% persons, −6.4% benefits) was steeper than the national month-over-month change (−0.9%, −1.3%).</p>
+
+  <h3>Files in the data folder</h3>
+  <ul class="plain">
+    <li><strong>SNAP persons and benefits, June 2026</strong> (<code>snap_personsjune2026.csv</code>, <code>snap_benefitsjune2026.csv</code>): state-level USDA tables.</li>
+    <li><strong>FY25 and FY26 workbooks</strong> (<code>FY25.xlsx</code>, <code>FY26.xlsx</code>): USDA national and state monthly and annual data.</li>
+    <li><strong>Federal Register rules, 2025</strong>: final and proposed rules from USDA (115 matching, 100 retrieved) and HHS (174 matching, 100 retrieved), collected on October 13, 2026 through the Federal Register API.</li>
+    <li><strong>Food Insecurity in Rhode Island 2024</strong>: dataset requested from Feeding America. USDA has cancelled its own food insecurity data collection.</li>
+  </ul>
+</section>
+
+<section id="analysis">
+  <h2>Analysis: State-Funded SNAP Backfill</h2>
+  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series. Preliminary: Options 2 and 3 have not been analyzed yet.</p>
+
+  <div class="grid">
+    <div class="card stat"><div class="n bad">24,674</div><div class="l">Participants lost, June 2025 to June 2026</div></div>
+    <div class="card stat"><div class="n bad">$5.2M</div><div class="l">Monthly benefits lost ($62.6M a year)</div></div>
+    <div class="card stat"><div class="n">93%</div><div class="l">Share of the dollar loss that comes from people leaving SNAP; 7% is smaller benefits per person</div></div>
+    <div class="card stat"><div class="n bad">−5,337</div><div class="l">Participants lost in June 2026 alone, about 3× the typical monthly drop</div></div>
+  </div>
+
+  <h3>Rhode Island ranks 10th of 51 for decline</h3>
+  <div class="card"><div class="bars" id="stateBars" role="img" aria-label="Bar chart of percent decline in SNAP participants, June 2025 to June 2026: ten largest declining states including Rhode Island at 17.4 percent, plus Connecticut, the United States, and the median state"></div>
+  <p class="note">Ten largest declines, plus Connecticut and two reference rows. Rhode Island's decline is about twice the median state's (−8.7%). The US figure includes Arizona; without it the US change is about −11.9%. <a href="option1_charts.html">Interactive chart with all 51 states</a>.</p></div>
+
+  <h3>The drop accelerated in June 2026</h3>
+  <div class="card">
+    <div id="monthly" role="img" aria-label="Line chart of Rhode Island SNAP participants by month, October 2024 to June 2026, falling from about 144,500 to 117,100, with a bar chart below of month-over-month change showing a drop of 5,337 in June 2026"></div>
+    <p class="note">Persons participating each month (top) and change from the prior month (bottom); y-axis starts at 100,000. Dec 2024–Mar 2025 values repeat exactly and look estimated, so June 2025 is the cleaner baseline. A one-month step this large suggests a rule change took effect, but the data cannot show the cause.</p>
+  </div>
+
+  <h3>What a backfill would cost</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Scenario</th><th class="num">Annual cost</th><th class="num">Share of loss recovered</th></tr></thead>
+    <tbody>
+      <tr><td>Cover only RI's excess decline vs. the US (~6,550 people)</td><td class="num">$15.5M</td><td class="num">25%</td></tr>
+      <tr><td>Cover 50% of lost people at half benefit</td><td class="num">$14.6M</td><td class="num">23%</td></tr>
+      <tr><td>Cover 100% of lost people at half benefit</td><td class="num">$29.1M</td><td class="num">47%</td></tr>
+      <tr><td>Full backfill, loss holds at June 2026 level</td><td class="num">$58.3M</td><td class="num">93%</td></tr>
+      <tr><td>Full backfill, decline continues 12 more months</td><td class="num">$89.8M</td><td class="num">n/a</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Costs = people covered × share of benefit replaced × $196.78 (June 2025 average benefit per person) × 12. A full backfill is about $2,360 per person a year. Administration costs are not included. The Option 1 one-pager's $72M a year (from $6M a month) is higher than the $5.2M a month in the data.</p>
+
+  <div class="callout">
+    <h4>What this suggests for Option 1</h4>
+    <ul>
+      <li>Because most of the loss is people leaving SNAP, and June looks like a step change, a <strong>targeted</strong> backfill is better supported than a full one.</li>
+      <li>The data show how many people left, not why. Case-closure reasons from the Department of Human Services (work requirements, immigrant eligibility, paperwork) are needed to target it and to estimate how many could be re-enrolled (Option 2).</li>
+      <li>The one-pagers cite −18.5% (about 26,000), the change in SNAP participants from July 2025 to August 2026 on the <a href="https://www.cbpp.org/research/food-assistance/states-are-rushing-to-respond-as-congress-snap-cost-shift-approaches-are">CBPP dashboard</a>; the USDA files here end in June 2026, so this analysis uses June to June.</li>
+    </ul>
+  </div>
+
+  <details class="methods">
+    <summary>Methods, simplified</summary>
+    <ol>
+      <li><strong>Data:</strong> USDA state tables for June 2025 and June 2026, plus RI's monthly series (Oct 2024–Jun 2026) from the FY25 and FY26 workbooks.</li>
+      <li><strong>Compare states:</strong> percent change in participants and benefits for 50 states and DC; rank RI against the US, the median state, and New England.</li>
+      <li><strong>Look at timing:</strong> plot RI by month and the month-to-month change to see whether the drop is gradual or a step.</li>
+      <li><strong>Split the loss:</strong> people lost × the June 2025 average benefit gives the caseload effect; the drop in average benefit × remaining people gives the rest.</li>
+      <li><strong>Price the backfill:</strong> vary the share of lost people covered (25–100%) and the share of benefit replaced (50–100%), then project 12 months ahead under two assumptions.</li>
+    </ol>
+  </details>
+  <p class="note"><a href="Option1_Analysis_Summary.pdf">Download the 3-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option1_analysis.ps1">Script</a></p>
 </section>
 
 <section id="policy-options">
@@ -278,103 +375,6 @@
   </div>
 
   <p class="note">Notes from the one-pagers: ratings are the author's judgment, not scored data. Descriptions of other states' programs are from general knowledge and should be verified against current sources, including program names, current funding, and which states have universal free school meals. The −18.5% is the percentage change in SNAP participants between July 2025 and August 2026 shown on the <a href="https://www.cbpp.org/research/food-assistance/states-are-rushing-to-respond-as-congress-snap-cost-shift-approaches-are">CBPP dashboard</a>. The about 26,000 fewer participants is from the same dashboard. The roughly $6 million a month in lost benefits is from the <a href="https://www.browndailyherald.com/article/how-a-proposed-usda-rule-reducing-snap-eligibility-could-impact-rhode-islanders-20261201">Brown Daily Herald</a>. These differ from the USDA June-to-June figures used elsewhere on this site (−17.4%, 24,674 participants, $5.2 million a month) because the time window and source are different.</p>
-</section>
-
-<section id="news">
-  <h2>Current News</h2>
-  <p class="lede">The most recent coverage and reports on SNAP and food access in Rhode Island, newest first, drawn from the documents collected for this project.</p>
-  <div class="news" id="newsList"></div>
-</section>
-
-<section id="data">
-  <h2>Data</h2>
-  <p class="lede">USDA SNAP state-level participation and benefits, June 2026 (initial) compared with June 2025. Data as of September 11, 2026.</p>
-
-  <div class="grid">
-    <div class="card stat"><div class="n">117,128</div><div class="l">Rhode Islanders on SNAP, June 2026</div></div>
-    <div class="card stat"><div class="n bad">−17.4%</div><div class="l">Change in participants vs. June 2025 (141,802)</div></div>
-    <div class="card stat"><div class="n">$22.7M</div><div class="l">Monthly SNAP benefits, June 2026</div></div>
-    <div class="card stat"><div class="n bad">−18.7%</div><div class="l">Change in benefits vs. June 2025 ($27.9M)</div></div>
-  </div>
-
-  <h3>Change in SNAP participants, June 2025 to June 2026</h3>
-  <div class="card"><div class="bars" id="bars" role="img" aria-label="Bar chart of percent decline in SNAP participants: Rhode Island 17.4, Massachusetts 17.6, Connecticut 15.8, United States 12.8"></div></div>
-
-  <h3>Rhode Island and neighbors</h3>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Area</th><th class="num">Persons, Jun 2025</th><th class="num">Persons, Jun 2026</th><th class="num">Change</th><th class="num">Benefits, Jun 2026</th><th class="num">Change</th></tr></thead>
-    <tbody>
-      <tr class="ri"><td>Rhode Island</td><td class="num">141,802</td><td class="num">117,128</td><td class="num">−17.4%</td><td class="num">$22,685,256</td><td class="num">−18.7%</td></tr>
-      <tr><td>Massachusetts</td><td class="num">1,079,234</td><td class="num">889,327</td><td class="num">−17.6%</td><td class="num">$173,550,297</td><td class="num">−8.6%</td></tr>
-      <tr><td>Connecticut</td><td class="num">361,655</td><td class="num">304,528</td><td class="num">−15.8%</td><td class="num">$57,987,429</td><td class="num">−16.0%</td></tr>
-      <tr><td>United States</td><td class="num">41,678,341</td><td class="num">36,352,716</td><td class="num">−12.8%</td><td class="num">$6,781,046,574</td><td class="num">−13.0%</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Rhode Island's May-to-June 2026 drop (−4.4% persons, −6.4% benefits) was steeper than the national month-over-month change (−0.9%, −1.3%).</p>
-
-  <h3>Files in the data folder</h3>
-  <ul class="plain">
-    <li><strong>SNAP persons and benefits, June 2026</strong> (<code>snap_personsjune2026.csv</code>, <code>snap_benefitsjune2026.csv</code>): state-level USDA tables.</li>
-    <li><strong>FY25 and FY26 workbooks</strong> (<code>FY25.xlsx</code>, <code>FY26.xlsx</code>): USDA national and state monthly and annual data.</li>
-    <li><strong>Federal Register rules, 2025</strong>: final and proposed rules from USDA (115 matching, 100 retrieved) and HHS (174 matching, 100 retrieved), collected on October 13, 2026 through the Federal Register API.</li>
-    <li><strong>Food Insecurity in Rhode Island 2024</strong>: dataset requested from Feeding America. USDA has cancelled its own food insecurity data collection.</li>
-  </ul>
-</section>
-
-<section id="analysis">
-  <h2>Analysis: State-Funded SNAP Backfill</h2>
-  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series. Preliminary: Options 2 and 3 have not been analyzed yet.</p>
-
-  <div class="grid">
-    <div class="card stat"><div class="n bad">24,674</div><div class="l">Participants lost, June 2025 to June 2026</div></div>
-    <div class="card stat"><div class="n bad">$5.2M</div><div class="l">Monthly benefits lost ($62.6M a year)</div></div>
-    <div class="card stat"><div class="n">93%</div><div class="l">Share of the dollar loss that comes from people leaving SNAP; 7% is smaller benefits per person</div></div>
-    <div class="card stat"><div class="n bad">−5,337</div><div class="l">Participants lost in June 2026 alone, about 3× the typical monthly drop</div></div>
-  </div>
-
-  <h3>Rhode Island ranks 10th of 51 for decline</h3>
-  <div class="card"><div class="bars" id="stateBars" role="img" aria-label="Bar chart of percent decline in SNAP participants, June 2025 to June 2026: ten largest declining states including Rhode Island at 17.4 percent, plus Connecticut, the United States, and the median state"></div>
-  <p class="note">Ten largest declines, plus Connecticut and two reference rows. Rhode Island's decline is about twice the median state's (−8.7%). The US figure includes Arizona; without it the US change is about −11.9%. <a href="option1_charts.html">Interactive chart with all 51 states</a>.</p></div>
-
-  <h3>The drop accelerated in June 2026</h3>
-  <div class="card">
-    <div id="monthly" role="img" aria-label="Line chart of Rhode Island SNAP participants by month, October 2024 to June 2026, falling from about 144,500 to 117,100, with a bar chart below of month-over-month change showing a drop of 5,337 in June 2026"></div>
-    <p class="note">Persons participating each month (top) and change from the prior month (bottom); y-axis starts at 100,000. Dec 2024–Mar 2025 values repeat exactly and look estimated, so June 2025 is the cleaner baseline. A one-month step this large suggests a rule change took effect, but the data cannot show the cause.</p>
-  </div>
-
-  <h3>What a backfill would cost</h3>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Scenario</th><th class="num">Annual cost</th><th class="num">Share of loss recovered</th></tr></thead>
-    <tbody>
-      <tr><td>Cover only RI's excess decline vs. the US (~6,550 people)</td><td class="num">$15.5M</td><td class="num">25%</td></tr>
-      <tr><td>Cover 50% of lost people at half benefit</td><td class="num">$14.6M</td><td class="num">23%</td></tr>
-      <tr><td>Cover 100% of lost people at half benefit</td><td class="num">$29.1M</td><td class="num">47%</td></tr>
-      <tr><td>Full backfill, loss holds at June 2026 level</td><td class="num">$58.3M</td><td class="num">93%</td></tr>
-      <tr><td>Full backfill, decline continues 12 more months</td><td class="num">$89.8M</td><td class="num">n/a</td></tr>
-    </tbody>
-  </table></div>
-  <p class="note">Costs = people covered × share of benefit replaced × $196.78 (June 2025 average benefit per person) × 12. A full backfill is about $2,360 per person a year. Administration costs are not included. The Option 1 one-pager's $72M a year (from $6M a month) is higher than the $5.2M a month in the data.</p>
-
-  <div class="callout">
-    <h4>What this suggests for Option 1</h4>
-    <ul>
-      <li>Because most of the loss is people leaving SNAP, and June looks like a step change, a <strong>targeted</strong> backfill is better supported than a full one.</li>
-      <li>The data show how many people left, not why. Case-closure reasons from the Department of Human Services (work requirements, immigrant eligibility, paperwork) are needed to target it and to estimate how many could be re-enrolled (Option 2).</li>
-      <li>The one-pagers cite −18.5% (about 26,000), the change in SNAP participants from July 2025 to August 2026 on the <a href="https://www.cbpp.org/research/food-assistance/states-are-rushing-to-respond-as-congress-snap-cost-shift-approaches-are">CBPP dashboard</a>; the USDA files here end in June 2026, so this analysis uses June to June.</li>
-    </ul>
-  </div>
-
-  <details class="methods">
-    <summary>Methods, simplified</summary>
-    <ol>
-      <li><strong>Data:</strong> USDA state tables for June 2025 and June 2026, plus RI's monthly series (Oct 2024–Jun 2026) from the FY25 and FY26 workbooks.</li>
-      <li><strong>Compare states:</strong> percent change in participants and benefits for 50 states and DC; rank RI against the US, the median state, and New England.</li>
-      <li><strong>Look at timing:</strong> plot RI by month and the month-to-month change to see whether the drop is gradual or a step.</li>
-      <li><strong>Split the loss:</strong> people lost × the June 2025 average benefit gives the caseload effect; the drop in average benefit × remaining people gives the rest.</li>
-      <li><strong>Price the backfill:</strong> vary the share of lost people covered (25–100%) and the share of benefit replaced (50–100%), then project 12 months ahead under two assumptions.</li>
-    </ol>
-  </details>
-  <p class="note"><a href="Option1_Analysis_Summary.pdf">Download the 3-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option1_analysis.ps1">Script</a></p>
 </section>
 
 <section id="sources">
