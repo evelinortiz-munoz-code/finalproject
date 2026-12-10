@@ -79,6 +79,9 @@
   #background .readable { max-width: 760px; margin-left: auto; margin-right: auto; }
   #background .card.readable.prose p { font-size: 1.02rem; line-height: 1.7; margin-bottom: 14px; }
   #background .card.readable.prose p:last-child { margin-bottom: 0; }
+  #background .card.problem { max-width: none; border-left: 4px solid var(--accent); margin-bottom: 18px; }
+  #background .card.problem h3 { margin: 0 0 8px; }
+  #background .card.problem p { line-height: 1.7; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bottom: 48px; }
   @media (max-width: 520px) { .bar { grid-template-columns: 90px 1fr 56px; } nav a { padding: 12px 10px; } }
 </style>
@@ -104,6 +107,10 @@
   <h2>Background</h2>
   <p class="lede">Why food access in Rhode Island is getting harder, and what is driving it.</p>
 
+  <div class="card prose problem">
+    <h3>Problem definition</h3>
+    <p>Food insecurity in Rhode Island has risen steadily and persistently remains above pre-pandemic levels. According to the Rhode Island Community Food Bank's 2025 Report, food insecurity affects one in three Rhode Island households, and remains higher than pre-pandemic levels (Rhode Island Community Food Bank, 2025). Between July 2025 and August 2026, Rhode Island's SNAP participation fell by 18.5%, or about 26,000 participants. This is roughly $6 million less in food benefits each month statewide (Brown Daily Herald, 2026). With food insecurity in Rhode Island projected to worsen amid rising grocery prices and federal cuts to SNAP, the state government should pursue measures that protect food access, particularly for communities affected by SNAP loss.</p>
+  </div>
   <div class="grid">
     <div class="card stat"><div class="n bad">1 in 3</div><div class="l">Rhode Island households food insecure, per the Rhode Island Community Food Bank 2025 report</div></div>
     <div class="card stat"><div class="n bad">102,000+</div><div class="l">Rhode Islanders who sought emergency food help during the fall 2025 SNAP disruption, the Food Bank's highest count on record</div></div>
