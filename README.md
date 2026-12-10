@@ -50,8 +50,19 @@ Food Insecurity in Rhode Island 2024 (Feeding America
 - Retrieved: October 14th, 2026
 - Link: https://map.feedingamerica.org/district/2023/overall/rhode-island/district/02
 - Method: Complete data request form to receive dataset from Feeding America
+- Map the Meal Gap, 2009–2024. This is Feeding America's county-level food insecurity data for 16 years, so it gives a long baseline.
 
 Note: USDA has cancelled their collection of food insecurity data, follow up with Feeding America's data
+
+Qualitative Data
+- Policy documents. These are the three option one-pagers, the RI Community Food Bank 2025 report, the RI Food Policy Council 2003–2024 report, and the NCSL state-action image.
+
+# Data Analysis
+Compares RI against the other states (difference-in-differences style).
+- Rank all states by the change in persons and in benefits.
+- Compare RI with the New England states and with states of similar size.
+- This tests whether RI's drop is policy-driven or part of a broader trend. 
+- Main Takeaway: If RI fell far more than its peers, state administration (processing delays, recertification) is a likelier cause than federal rules alone. That favors Option 2.
 
 # Policy Options
 
