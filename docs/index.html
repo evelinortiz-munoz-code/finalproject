@@ -74,6 +74,8 @@
   ul.plain li { margin-bottom: 8px; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bottom: 48px; }
   @media (max-width: 520px) { .bar { grid-template-columns: 90px 1fr 56px; } nav a { padding: 12px 10px; } }
+  details.methods { margin-top: 18px; } details.methods summary { cursor: pointer; font-weight: 600; } details.methods ol { margin: 8px 0 0; padding-left: 22px; } details.methods li { margin-bottom: 6px; max-width: 72ch; }
+  #monthly svg { width: 100%; height: auto; display: block; } #monthly text { fill: var(--muted); font-size: 11px; } #monthly .val { fill: var(--ink); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -88,6 +90,7 @@
   <a href="#background">Background</a>
   <a href="#news">Current News</a>
   <a href="#data">Data</a>
+  <a href="#analysis">Analysis</a>
   <a href="#sources">Sources</a>
 </div></nav>
 
@@ -185,6 +188,62 @@
     <li><strong>RI SNAP and food access documents</strong>: the 25 collected documents, their codebook, and the coded and evaluated versions.</li>
     <li><strong>Food Insecurity in Rhode Island 2024</strong>: dataset requested from Feeding America. USDA has cancelled its own food insecurity data collection.</li>
   </ul>
+</section>
+
+<section id="analysis">
+  <h2>Analysis: State-Funded SNAP Backfill</h2>
+  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series. Preliminary: Options 2 and 3 have not been analyzed yet.</p>
+
+  <div class="grid">
+    <div class="card stat"><div class="n bad">24,674</div><div class="l">Participants lost, June 2025 to June 2026</div></div>
+    <div class="card stat"><div class="n bad">$5.2M</div><div class="l">Monthly benefits lost ($62.6M a year)</div></div>
+    <div class="card stat"><div class="n">93%</div><div class="l">Share of the dollar loss that comes from people leaving SNAP; 7% is smaller benefits per person</div></div>
+    <div class="card stat"><div class="n bad">−5,337</div><div class="l">Participants lost in June 2026 alone, about 3× the typical monthly drop</div></div>
+  </div>
+
+  <h3>Rhode Island ranks 10th of 51 for decline</h3>
+  <div class="card"><div class="bars" id="stateBars" role="img" aria-label="Bar chart of percent decline in SNAP participants, June 2025 to June 2026: ten largest declining states including Rhode Island at 17.4 percent, plus Connecticut, the United States, and the median state"></div>
+  <p class="note">Ten largest declines, plus Connecticut and two reference rows. Rhode Island's decline is about twice the median state's (−8.7%). The US figure includes Arizona; without it the US change is about −11.9%. <a href="option1_charts.html">Interactive chart with all 51 states</a>.</p></div>
+
+  <h3>The drop accelerated in June 2026</h3>
+  <div class="card">
+    <div id="monthly" role="img" aria-label="Line chart of Rhode Island SNAP participants by month, October 2024 to June 2026, falling from about 144,500 to 117,100, with a bar chart below of month-over-month change showing a drop of 5,337 in June 2026"></div>
+    <p class="note">Persons participating each month (top) and change from the prior month (bottom); y-axis starts at 100,000. Dec 2024–Mar 2025 values repeat exactly and look estimated, so June 2025 is the cleaner baseline. A one-month step this large suggests a rule change took effect, but the data cannot show the cause.</p>
+  </div>
+
+  <h3>What a backfill would cost</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Scenario</th><th class="num">Annual cost</th><th class="num">Share of loss recovered</th></tr></thead>
+    <tbody>
+      <tr><td>Cover only RI's excess decline vs. the US (~6,550 people)</td><td class="num">$15.5M</td><td class="num">25%</td></tr>
+      <tr><td>Cover 50% of lost people at half benefit</td><td class="num">$14.6M</td><td class="num">23%</td></tr>
+      <tr><td>Cover 100% of lost people at half benefit</td><td class="num">$29.1M</td><td class="num">47%</td></tr>
+      <tr><td>Full backfill, loss holds at June 2026 level</td><td class="num">$58.3M</td><td class="num">93%</td></tr>
+      <tr><td>Full backfill, decline continues 12 more months</td><td class="num">$89.8M</td><td class="num">n/a</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Costs = people covered × share of benefit replaced × $196.78 (June 2025 average benefit per person) × 12. A full backfill is about $2,360 per person a year. Administration costs are not included. The Option 1 one-pager's $72M a year (from $6M a month) is higher than the $5.2M a month in the data.</p>
+
+  <div class="callout">
+    <h4>What this suggests for Option 1</h4>
+    <ul>
+      <li>Because most of the loss is people leaving SNAP, and June looks like a step change, a <strong>targeted</strong> backfill is better supported than a full one.</li>
+      <li>The data show how many people left, not why. Case-closure reasons from the Department of Human Services (work requirements, immigrant eligibility, paperwork) are needed to target it and to estimate how many could be re-enrolled (Option 2).</li>
+      <li>The one-pagers cite −18.5% (about 26,000) for July 2025 to August 2026; the files here end in June 2026, so this analysis uses June to June.</li>
+    </ul>
+  </div>
+
+  <details class="methods">
+    <summary>Methods, simplified</summary>
+    <ol>
+      <li><strong>Data:</strong> USDA state tables for June 2025 and June 2026, plus RI's monthly series (Oct 2024–Jun 2026) from the FY25 and FY26 workbooks.</li>
+      <li><strong>Compare states:</strong> percent change in participants and benefits for 50 states and DC; rank RI against the US, the median state, and New England.</li>
+      <li><strong>Look at timing:</strong> plot RI by month and the month-to-month change to see whether the drop is gradual or a step.</li>
+      <li><strong>Split the loss:</strong> people lost × the June 2025 average benefit gives the caseload effect; the drop in average benefit × remaining people gives the rest.</li>
+      <li><strong>Price the backfill:</strong> vary the share of lost people covered (25–100%) and the share of benefit replaced (50–100%), then project 12 months ahead under two assumptions.</li>
+    </ol>
+  </details>
+  <p class="note"><a href="Option1_Analysis_Summary.pdf">Download the 3-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option1_analysis.ps1">Script</a></p>
 </section>
 
 <section id="sources">
@@ -304,6 +363,36 @@
   }).join("");
   f.addEventListener("click", function (e) { if (e.target.dataset.t) { current = e.target.dataset.t; renderDocs(); } });
   renderDocs();
+</script>
+<script>
+  // Analysis section: state bars (top 10 declines + references; scale 0-55%)
+  var SB = [["Arizona",52.5],["Nevada",24.3],["Louisiana",20.8],["Oklahoma",20.8],["Florida",19.5],["Georgia",18.8],["Illinois",18.8],["Texas",18.7],["Massachusetts",17.6],["Rhode Island",17.4,true],["Connecticut",15.8],["United States",12.8],["Median state",8.7]];
+  document.getElementById("stateBars").innerHTML = SB.map(function (b) {
+    return '<div class="bar' + (b[2] ? ' ri' : '') + '"><span>' + b[0] + '</span><div class="track"><div class="fill" style="width:' + (b[1] / 55 * 100) + '%"></div></div><span class="v">−' + b[1] + '%</span></div>';
+  }).join("");
+
+  // Analysis section: RI monthly participants (USDA FY25/FY26 workbooks) and month-over-month change
+  (function () {
+    var P = [["Oct '24",144533],["Nov",144210],["Dec",147940],["Jan '25",146390],["Feb",147940],["Mar",146390],["Apr",144225],["May",142726],["Jun",141801],["Jul",140646],["Aug",139486],["Sep",137753],["Oct",135579],["Nov",132146],["Dec",130564],["Jan '26",129485],["Feb",127709],["Mar",125256],["Apr",123752],["May",122465],["Jun '26",117128]];
+    var W = 720, H = 440, L = 58, R = 64, n = P.length, band = (W - L - R) / n, NS = "http://www.w3.org/2000/svg", s = "";
+    function X(i) { return L + band * (i + .5); }
+    var t0 = 12, t1 = 250, lo = 100000, hi = 150000;
+    function Y(v) { return t1 - (v - lo) / (hi - lo) * (t1 - t0); }
+    for (var v = lo; v <= hi; v += 10000) s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (L - 8) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v.toLocaleString("en-US") + '</text>';
+    s += '<path d="' + P.map(function (p, i) { return (i ? "L" : "M") + X(i) + " " + Y(p[1]); }).join("") + '" fill="none" stroke="var(--ri)" stroke-width="2.5" stroke-linejoin="round"/>';
+    s += '<circle cx="' + X(n - 1) + '" cy="' + Y(P[n - 1][1]) + '" r="4.5" fill="var(--ri)" stroke="var(--card)" stroke-width="2"/><text class="val" x="' + (X(n - 1) + 9) + '" y="' + (Y(P[n - 1][1]) + 4) + '">117,128</text>';
+    var b0 = 300, b1 = 400, dlo = -6000, dhi = 4000;
+    function D(v) { return b1 - (v - dlo) / (dhi - dlo) * (b1 - b0); }
+    s += '<text x="' + L + '" y="' + (b0 - 10) + '">Change from prior month</text>';
+    [-6000, -3000, 0, 3000].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + D(v) + '" y2="' + D(v) + '" stroke="' + (v ? "var(--line)" : "var(--muted)") + '"/><text x="' + (L - 8) + '" y="' + (D(v) + 4) + '" text-anchor="end">' + (v > 0 ? "+" : "") + v.toLocaleString("en-US") + '</text>'; });
+    for (var i = 1; i < n; i++) {
+      var d = P[i][1] - P[i - 1][1], last = i === n - 1, y0 = D(0), y1 = D(d);
+      s += '<rect x="' + (X(i) - band * .3) + '" width="' + (band * .6) + '" y="' + Math.min(y0, y1) + '" height="' + Math.abs(y1 - y0) + '" rx="2" fill="' + (last ? "var(--ri)" : "var(--other)") + '"><title>' + P[i][0] + ': ' + (d > 0 ? "+" : "") + d.toLocaleString("en-US") + '</title></rect>';
+      if (last) s += '<text class="val" x="' + (X(i) - band * .3 - 6) + '" y="' + ((y0 + y1) / 2 + 4) + '" text-anchor="end">' + d.toLocaleString("en-US") + '</text>';
+    }
+    P.forEach(function (p, i) { if (i % 3 === 0 || i === n - 1) s += '<text x="' + X(i) + '" y="' + (H - 22) + '" text-anchor="middle">' + p[0] + '</text>'; });
+    document.getElementById("monthly").innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + s + '</svg>';
+  })();
 </script>
 </body>
 </html>
