@@ -70,6 +70,7 @@ Compares RI against the other states (difference-in-differences style).
 - Maximizes food access 
 - Minimizes government/administrative cost
 - Minimizes food access disparities
+- Speed of impact
 
 ## Option 1: State-Funded SNAP Supplement
 
