@@ -76,6 +76,10 @@
   #background .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 14px; }
   #background .cards .card p, #background .card.prose p { margin: 0; font-size: .96rem; }
   #background .card.prose { max-width: none; margin-bottom: 14px; }
+  #background h3.center { text-align: center; }
+  #background .readable { max-width: 760px; margin-left: auto; margin-right: auto; }
+  #background .card.readable.prose p { font-size: 1.02rem; line-height: 1.7; margin-bottom: 14px; }
+  #background .card.readable.prose p:last-child { margin-bottom: 0; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bottom: 48px; }
   @media (max-width: 520px) { .bar { grid-template-columns: 90px 1fr 56px; } nav a { padding: 12px 10px; } }
   details.methods { margin-top: 18px; } details.methods summary { cursor: pointer; font-weight: 600; } details.methods ol { margin: 8px 0 0; padding-left: 22px; } details.methods li { margin-bottom: 6px; max-width: 72ch; }
@@ -123,9 +127,14 @@
     <div class="card stat"><div class="n bad">−17.4%</div><div class="l">Change in SNAP participants, June 2025 to June 2026 (USDA)</div></div>
   </div>
 
-  <h3>A persistent upward trend</h3>
-  <div class="card prose"><p>Food insecurity in Rhode Island has been rising since the pandemic-era supports ended. The USDA-based series compiled by the Rhode Island Food Policy Council shows the share of households that were food insecure falling to 8.2% in 2020 and climbing to 10.6% in 2024, with very low food security, the most severe category, nearly doubling from 2.6% in 2021 to 5.1% in 2024. The Rhode Island Community Food Bank's own survey, which uses different methods and so reports higher rates, found 38% of households food insecure in 2024 and about one in three in its 2025 report, still higher than before the pandemic. The burden is uneven: the Food Bank's 2024 survey found food insecurity in 33% of white households, 47% of Black households, and 55% of Latino households. When the federal shutdown disrupted SNAP payments in fall 2025, requests for emergency food from more than 102,000 Rhode Islanders overwhelmed pantries that were already at capacity.</p></div>
-  <div class="card">
+  <h3 class="center">A persistent upward trend</h3>
+  <div class="card prose readable">
+    <p><strong>Rising since the pandemic.</strong> Food insecurity in Rhode Island has risen as pandemic-era supports ended. The share of households that were food insecure fell to 8.2% in 2020 and climbed to 10.6% in 2024 (USDA series compiled by the Rhode Island Food Policy Council). Very low food security, the most severe category, nearly doubled from 2.6% in 2021 to 5.1% in 2024.</p>
+    <p><strong>A higher count from the Food Bank.</strong> The Rhode Island Community Food Bank's own survey uses different methods and so reports higher rates: 38% of households in 2024 and about one in three in its 2025 report, still above pre-pandemic levels.</p>
+    <p><strong>An uneven burden.</strong> The Food Bank's 2024 survey found food insecurity in 33% of white households, 47% of Black households, and 55% of Latino households.</p>
+    <p><strong>Fall 2025.</strong> When the federal shutdown disrupted SNAP payments, more than 102,000 Rhode Islanders asked for emergency food, overwhelming pantries that were already at capacity.</p>
+  </div>
+  <div class="card readable">
     <div class="trend" id="trend" role="img" aria-label="Stacked bar chart of percent of Rhode Island households food insecure, 2001 to 2024. The total peaked at 15.5% in 2011, fell to 8.2% in 2020, and rose to 10.6% in 2024."></div>
     <div class="years" id="trendYears"></div>
     <div class="legend"><span><i style="background:var(--ri)"></i>Low food security</span><span><i style="background:var(--bad)"></i>Very low food security</span></div>
