@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Option 2 Analysis Summary</title>
+<style>
+@page{size:Letter;margin:0.6in}
+:root{--ink:#191919;--ink2:#555;--grid:#e6e6e6;--axis:#9a9a9a;--hl:#257de0;--s1:#84b9f3;--s2:#257de0;--s3:#0f4a96;--mute:#c9c9c9;--ref:#b3402a;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:10pt/1.4 "Segoe UI",system-ui,sans-serif}
+h1{font-size:20pt;margin:0 0 2px}h2{font-size:13pt;margin:16px 0 6px;border-bottom:2px solid var(--hl);padding-bottom:2px}h3{font-size:10.5pt;margin:12px 0 2px}
+.sub{color:var(--ink2);font-size:9.5pt;margin:0}p{margin:4px 0}ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}
+.box{background:#eef4fc;border-left:4px solid var(--hl);padding:8px 12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:6px 0}th,td{padding:4px 8px;border-bottom:1px solid var(--grid);text-align:right}th{background:#1f3a5f;color:#fff}th:first-child,td:first-child{text-align:left}
+.note{color:var(--ink2);font-size:8.5pt}.pb{break-before:page}.keep{break-inside:avoid}
+svg{width:100%;height:auto;display:block}svg text{fill:#555;font-size:12px}svg .v{fill:#191919;font-weight:600}svg .k{fill:#191919}.tip{display:none}
+</style></head><body>
+<h1>Option 2: Enrollment, Retention, and Access</h1>
+<p class="sub">Analysis summary &middot; Rhode Island &middot; USDA SNAP data (June 2025, June 2026) and Feeding America Map the Meal Gap (2024)</p>
+
+<div class="box"><b>Bottom line.</b> Option 2 is a cost-effective base but cannot be the whole answer. In mid-range scenarios it could recover roughly <b>5% to 35%</b> (full range tested: 2% to 52%) of the $5.2M monthly SNAP loss, because how many of the 24,674 lost participants are still eligible is unknown. It can reach at most about <b>54%</b> of food insecure people (those under the SNAP income limit), and it beats a full backfill on cost if it spends less than about <b>$2,000 per person recovered per year</b>. Savings from a lower error-rate cost share could help pay for it.</div>
+
+<h2>Key findings</h2>
+<ol>
+<li><b>Recovery is a range.</b> If 25&ndash;50% of lost participants are still eligible and half of them are re-enrolled, Option 2 recovers 3,084&ndash;6,168 people, restoring $7.3M&ndash;$14.6M a year in federal benefits (12&ndash;23% of the monthly loss). Even the most optimistic case tested (75% eligible, 75% re-enrolled) recovers about half the loss.</li>
+<li><b>It is unclear how much of the loss is state-specific.</b> RI's decline beyond the US total is about 6,550 people; beyond the median state, about 12,340; beyond Connecticut and Massachusetts, about zero (they fell by a similar amount). If neighbors lost as many people, federal rule changes may explain most of the drop, which weakens the case for paperwork fixes alone.</li>
+<li><b>Cost test.</b> A full backfill costs the state about $2,361 per person per year. Option 2 is cheaper per person if it costs less than that, or about $2,007 if the state also owes a 15% share of benefit costs (from FY2028). Recovering 3,084 people supports a program budget up to about $6.2M a year; 6,168 people, about $12.4M.</li>
+<li><b>Reach ceiling.</b> Only 53.6% of RI's food insecure people (78,487 of 146,320) are at or below the SNAP income limit; 46% are above it and out of reach. Providence holds 76% of the income-eligible group (59,804). In Bristol (67%) and Newport (61%), most food insecure people are above the limit.</li>
+<li><b>Error-rate offset.</b> If Option 2's accuracy work moved RI to a lower cost-share bracket, state savings at current benefit levels would be about $13.6M a year (15% to 10%), $27.2M (to 5%), or $40.8M (to 0%). This assumes RI is now in the top bracket (reported ~12.4% for FY2025, unverified).</li>
+</ol>
+
+<h2>Methods, simplified</h2>
+<ol>
+<li><b>Size the loss.</b> RI lost 24,674 participants (141,802 to 117,128) between June 2025 and June 2026, worth $5.2M a month at about $197 per person.</li>
+<li><b>Scenarios, not estimates.</b> Because the share still eligible is unknown, test 10&ndash;75% still eligible and 25&ndash;75% of those re-enrolled. People recovered = lost &times; share eligible &times; share re-enrolled.</li>
+<li><b>Proxy the state-specific part.</b> Compare RI's decline with the US total, the median state, and neighbors.</li>
+<li><b>Break-even cost.</b> Compare per-person cost with a full backfill ($196.78 &times; 12), with and without a 15% state benefit share.</li>
+<li><b>Who can be reached.</b> Use Feeding America's 2024 county data: food insecure people at or below the SNAP income limit versus above it.</li>
+<li><b>Error-rate savings.</b> Apply the H.R. 1 cost-share brackets (0/5/10/15%) to June 2026 benefits annualized ($272M).</li>
+</ol>
+<p class="note">Reproduce with <code>scripts/option2_scripts/option2_analysis.ps1</code>; outputs are in <code>analysis/option2/</code>.</p>
+
+<h2>Charts</h2>
+<div class="keep"><h3>1. People recovered by re-enrollment scenario</h3><div id="c1"></div><p class="note">Share of the 24,674 lost participants still eligible (groups) and share of those re-enrolled (bars). Value labels on the 50% series.</p></div>
+<div class="keep"><h3>2. RI's decline beyond other benchmarks (rough proxies for the addressable pool)</h3><div id="c2"></div><p class="note">Proxies, not measurements: other states' declines also reflect federal rule changes, which differ by state.</p></div>
+
+<table class="keep"><tr><th>Scenario</th><th>People recovered</th><th>Federal benefits restored / yr</th><th>Share of monthly loss</th><th>Break-even budget / yr*</th></tr>
+<tr><td>10% eligible, 50% re-enrolled</td><td>1,234</td><td>$2.9M</td><td>4.7%</td><td>$2.5M</td></tr>
+<tr><td>25% eligible, 50% re-enrolled</td><td>3,084</td><td>$7.3M</td><td>11.6%</td><td>$6.2M</td></tr>
+<tr><td>50% eligible, 50% re-enrolled</td><td>6,168</td><td>$14.6M</td><td>23.3%</td><td>$12.4M</td></tr>
+<tr><td>75% eligible, 75% re-enrolled</td><td>13,879</td><td>$32.8M</td><td>52.3%</td><td>$27.9M</td></tr></table>
+<p class="note">*Most the state could spend per year and still match the cost of fully backfilling the same people, after a 15% state benefit share. Full grid in <code>analysis/option2/option2_reenrollment_scenarios.csv</code>.</p>
+
+<div class="keep"><h3>3. Who Option 2 can reach, by county (2024)</h3><div id="c3"></div><p class="note">Income only; immigration and work-requirement rules would reduce the eligible share further. Source: Feeding America, modeled county estimates.</p></div>
+<div class="keep"><h3>4. Break-even program budget versus illustrative error-rate savings</h3><div id="c4"></div><p class="note">Savings assume RI is in the top (15%) bracket and apply to June 2026 benefits annualized ($272M); the 15% share starts in FY2028.</p></div>
+
+<h2 class="keep">Limits and next steps</h2>
+<ul>
+<li><b>The key unknown.</b> The share of lost participants who are still eligible. RI DHS case-closure reasons (work requirement, immigrant status, paperwork) would replace the scenarios with data.</li>
+<li><b>Proxies are crude.</b> State-to-state comparisons mix federal and state effects. Processing-time and procedural-denial data would show how much is paperwork.</li>
+<li><b>Error rate unverified.</b> RI's official FY2025 payment error rate and bracket should be confirmed against USDA's state table. Lowering the rate can also push toward more case closures, so track procedural closures alongside it.</li>
+<li><b>Costs are assumptions.</b> Break-evens use average benefits and ignore the state's 75% share of administrative costs from FY2027; they are limits on spending, not cost estimates for Option 2.</li>
+<li><b>County view is 2024.</b> It predates the 2025&ndash;26 cuts, and county SNAP caseloads are not in the project files.</li>
+</ul>
+<script>
+const S=/*SC*/, POOL=/*POOL*/, CO=/*CO*/, EC=/*EC*/;
+/*CHARTJS*/
+</script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option 2 analysis: enrollment, retention, and access</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--ink:#191919;--ink2:#5c5c5c;--grid:#e6e6e6;--axis:#9a9a9a;--s1:#84b9f3;--s2:#257de0;--s3:#0f4a96;--mute:#c9c9c9;--ref:#b3402a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--ink:#efefef;--ink2:#a5a5a5;--grid:#343434;--axis:#6a6a6a;--s1:#1b64be;--s2:#519ced;--s3:#9dc8f7;--mute:#555;--ref:#ef8a73}}
+body{margin:0;background:var(--surface);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:780px;margin:0 auto;padding:24px 16px 48px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 2px}
+.sub{color:var(--ink2);margin:0 0 8px;font-size:13px}.cav{color:var(--ink2);font-size:12px;margin:6px 0 0}
+.chart{position:relative}svg{width:100%;height:auto;display:block}svg text{fill:var(--ink2);font-size:12px}svg .v{fill:var(--ink);font-weight:600}svg .k{fill:var(--ink)}
+.embed .top{display:none}.embed main{padding-top:8px}.embed h2:first-of-type{margin-top:0}
+.tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px #0003;display:none;white-space:nowrap;z-index:2}
+</style></head><body><main>
+<h1 class="top">Option 2: Enrollment, retention, and access</h1>
+<p class="sub top">Scenario analysis for Rhode Island. Sources: USDA SNAP data (June 2025 and June 2026), Feeding America Map the Meal Gap (2024). Scenarios, not forecasts.</p>
+
+<h2>1. How many people could re-enrollment recover?</h2>
+<p class="sub">People recovered, by the share of the 24,674 lost participants who are still eligible and the share of those who are re-enrolled.</p>
+<div class="chart" id="c1"></div>
+<p class="cav">The share still eligible is unknown and is the biggest uncertainty. Value labels are shown for the 50% re-enrolled series; hover for the rest.</p>
+
+<h2>2. Is the loss specific to Rhode Island?</h2>
+<p class="sub">Rough proxies for how many lost participants might be addressable by state action: RI's decline beyond other benchmarks.</p>
+<div class="chart" id="c2"></div>
+<p class="cav">Proxies, not measurements: other states' declines also reflect federal rule changes, which differ by state.</p>
+
+<h2>3. Who Option 2 can reach, by county</h2>
+<p class="sub">Share of food insecure people at or below Rhode Island's SNAP income limit (185% of poverty) versus above it, 2024.</p>
+<div class="chart" id="c3"></div>
+<p class="cav">Income only; immigration and work-requirement rules would reduce the eligible share further. Source: Feeding America, modeled county estimates.</p>
+
+<h2>4. What could Option 2 spend, and what could error-rate savings offset?</h2>
+<p class="sub">Break-even annual program budget (the most the state could spend per year and still match the cost of a full backfill of the same people, after a 15% state benefit share), with illustrative error-rate savings.</p>
+<div class="chart" id="c4"></div>
+<p class="cav">Error-rate savings assume Rhode Island is in the top (15%) cost-share bracket (reported ~12.4% FY2025, unverified) and apply to June 2026 benefits annualized ($272M). The 15% share applies from FY2028.</p>
+</main>
+<script>
+const S=[{"StillEligiblePct":10,"ReEnrolledOfEligiblePct":25,"PeopleRecovered":617,"FederalBenefitsRestoredPerYear":1456605,"PctOfMonthlyLossRecovered":2.3,"BreakEvenBudget_NoStateShare":1456605,"BreakEvenBudget_15pctStateShare":1238114},{"StillEligiblePct":10,"ReEnrolledOfEligiblePct":50,"PeopleRecovered":1234,"FederalBenefitsRestoredPerYear":2913210,"PctOfMonthlyLossRecovered":4.7,"BreakEvenBudget_NoStateShare":2913210,"BreakEvenBudget_15pctStateShare":2476228},{"StillEligiblePct":10,"ReEnrolledOfEligiblePct":75,"PeopleRecovered":1851,"FederalBenefitsRestoredPerYear":4369815,"PctOfMonthlyLossRecovered":7,"BreakEvenBudget_NoStateShare":4369815,"BreakEvenBudget_15pctStateShare":3714343},{"StillEligiblePct":25,"ReEnrolledOfEligiblePct":25,"PeopleRecovered":1542,"FederalBenefitsRestoredPerYear":3641512,"PctOfMonthlyLossRecovered":5.8,"BreakEvenBudget_NoStateShare":3641512,"BreakEvenBudget_15pctStateShare":3095285},{"StillEligiblePct":25,"ReEnrolledOfEligiblePct":50,"PeopleRecovered":3084,"FederalBenefitsRestoredPerYear":7283025,"PctOfMonthlyLossRecovered":11.6,"BreakEvenBudget_NoStateShare":7283025,"BreakEvenBudget_15pctStateShare":6190571},{"StillEligiblePct":25,"ReEnrolledOfEligiblePct":75,"PeopleRecovered":4626,"FederalBenefitsRestoredPerYear":10924537,"PctOfMonthlyLossRecovered":17.4,"BreakEvenBudget_NoStateShare":10924537,"BreakEvenBudget_15pctStateShare":9285856},{"StillEligiblePct":50,"ReEnrolledOfEligiblePct":25,"PeopleRecovered":3084,"FederalBenefitsRestoredPerYear":7283025,"PctOfMonthlyLossRecovered":11.6,"BreakEvenBudget_NoStateShare":7283025,"BreakEvenBudget_15pctStateShare":6190571},{"StillEligiblePct":50,"ReEnrolledOfEligiblePct":50,"PeopleRecovered":6168,"FederalBenefitsRestoredPerYear":14566049,"PctOfMonthlyLossRecovered":23.3,"BreakEvenBudget_NoStateShare":14566049,"BreakEvenBudget_15pctStateShare":12381142},{"StillEligiblePct":50,"ReEnrolledOfEligiblePct":75,"PeopleRecovered":9253,"FederalBenefitsRestoredPerYear":21849074,"PctOfMonthlyLossRecovered":34.9,"BreakEvenBudget_NoStateShare":21849074,"BreakEvenBudget_15pctStateShare":18571713},{"StillEligiblePct":75,"ReEnrolledOfEligiblePct":25,"PeopleRecovered":4626,"FederalBenefitsRestoredPerYear":10924537,"PctOfMonthlyLossRecovered":17.4,"BreakEvenBudget_NoStateShare":10924537,"BreakEvenBudget_15pctStateShare":9285856},{"StillEligiblePct":75,"ReEnrolledOfEligiblePct":50,"PeopleRecovered":9253,"FederalBenefitsRestoredPerYear":21849074,"PctOfMonthlyLossRecovered":34.9,"BreakEvenBudget_NoStateShare":21849074,"BreakEvenBudget_15pctStateShare":18571713},{"StillEligiblePct":75,"ReEnrolledOfEligiblePct":75,"PeopleRecovered":13879,"FederalBenefitsRestoredPerYear":32773611,"PctOfMonthlyLossRecovered":52.3,"BreakEvenBudget_NoStateShare":32773611,"BreakEvenBudget_15pctStateShare":27857569}], POOL=[{"Proxy":"RI decline beyond neighbors CT/MA (~0: they fell by a similar amount)","People":0},{"Proxy":"RI decline beyond the US total (-12.8%)","People":6555},{"Proxy":"RI decline beyond the median state","People":12337},{"Proxy":"All lost participants (ceiling)","People":24674}], CO=[{"County":"Providence","FoodInsecurePersons":103110,"PctAtOrBelowSnapLimit":58,"IncomeEligibleFoodInsecure":59804,"AboveSnapLimit":43306,"ChildRate":20.8,"ShareOfStateEligible":76.2},{"County":"Kent","FoodInsecurePersons":18690,"PctAtOrBelowSnapLimit":48,"IncomeEligibleFoodInsecure":8971,"AboveSnapLimit":9719,"ChildRate":13.8,"ShareOfStateEligible":11.4},{"County":"Washington","FoodInsecurePersons":10830,"PctAtOrBelowSnapLimit":43,"IncomeEligibleFoodInsecure":4657,"AboveSnapLimit":6173,"ChildRate":10.8,"ShareOfStateEligible":5.9},{"County":"Newport","FoodInsecurePersons":8940,"PctAtOrBelowSnapLimit":39,"IncomeEligibleFoodInsecure":3487,"AboveSnapLimit":5453,"ChildRate":17.6,"ShareOfStateEligible":4.4},{"County":"Bristol","FoodInsecurePersons":4750,"PctAtOrBelowSnapLimit":33,"IncomeEligibleFoodInsecure":1568,"AboveSnapLimit":3182,"ChildRate":11.6,"ShareOfStateEligible":2}], EC=[{"Bracket":"15% share (10%+ error rate)","StateShareOfBenefits":0.15,"AnnualStateCost":40833461,"SavingVs15pct":0},{"Bracket":"10% share (8-9.99%)","StateShareOfBenefits":0.1,"AnnualStateCost":27222307,"SavingVs15pct":13611154},{"Bracket":"5% share (6-7.99%)","StateShareOfBenefits":0.05,"AnnualStateCost":13611154,"SavingVs15pct":27222307},{"Bracket":"0% share (under 6%)","StateShareOfBenefits":0,"AnnualStateCost":0,"SavingVs15pct":40833461}];
+const NS='http://www.w3.org/2000/svg',fmt=n=>Math.round(n).toLocaleString('en-US'),mil=v=>'$'+(v/1e6).toFixed(1)+'M';
+const el=(p,t,a={},tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;p.appendChild(e);return e};
+const V=n=>`var(--${n})`;
+function mk(id,W,H,label){const box=document.getElementById(id),svg=el(box,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':label}),tip=document.createElement('div');tip.className='tip';box.appendChild(tip);return{box,svg,tip}}
+function hover(c,node,html){const show=e=>{const r=c.svg.getBoundingClientRect(),b=c.box.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;c.tip.innerHTML=html;c.tip.style.display='block';c.tip.style.left=Math.min(x+12,b.width-c.tip.offsetWidth)+'px';c.tip.style.top=Math.max(0,y-8)+'px'};node.addEventListener('mousemove',show);node.addEventListener('mouseleave',()=>c.tip.style.display='none')}
+/* ---- 1: recovery grid ---- */
+(function(){const W=720,H=360,L=60,R=16,T=44,B=56,c=mk('c1',W,H,'Grouped bar chart of people recovered by share still eligible and share re-enrolled'),svg=c.svg;
+ const els=[10,25,50,75],rrs=[25,50,75],Y=v=>H-B-v/15000*(H-B-T),gw=(W-L-R)/4,bw=gw*.22;
+ for(let v=0;v<=15000;v+=5000){el(svg,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v?V('grid'):V('axis')});el(svg,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},fmt(v))}
+ rrs.forEach((r,i)=>{el(svg,'rect',{x:L+i*150,y:12,width:12,height:12,rx:2,fill:V('s'+(i+1))});el(svg,'text',{x:L+i*150+18,y:23,class:'k'},r+'% re-enrolled')});
+ els.forEach((e,gi)=>{const gx=L+gi*gw+gw/2;el(svg,'text',{x:gx,y:H-30,'text-anchor':'middle',class:'k'},e+'% still eligible');
+  rrs.forEach((r,ri)=>{const d=S.find(s=>s.StillEligiblePct===e&&s.ReEnrolledOfEligiblePct===r),x=gx+(ri-1)*(bw+4)-bw/2,y=Y(d.PeopleRecovered);
+   const rc=el(svg,'rect',{x,y,width:bw,height:H-B-y,rx:2,fill:V('s'+(ri+1))});
+   hover(c,rc,`<b>${e}% still eligible, ${r}% re-enrolled</b><br>${fmt(d.PeopleRecovered)} people<br>${mil(d.FederalBenefitsRestoredPerYear)} federal benefits a year<br>${d.PctOfMonthlyLossRecovered}% of the monthly loss`);
+   if(r===50)el(svg,'text',{x:x+bw/2,y:y-5,'text-anchor':'middle',class:'v'},fmt(d.PeopleRecovered))})});
+ el(svg,'text',{x:L,y:H-6},'People recovered (of 24,674 lost participants)')})();
+/* ---- 2: pool proxies ---- */
+(function(){const W=720,H=230,L=175,R=70,c=mk('c2',W,H,'Bar chart of proxies for the addressable pool'),svg=c.svg,X=v=>L+v/26000*(W-L-R);
+ const lab=['Beyond CT and MA','Beyond the US total','Beyond the median state','All lost participants (ceiling)'];
+ POOL.forEach((d,i)=>{const y=24+i*48,ceil=i===3;el(svg,'text',{x:L-10,y:y+17,'text-anchor':'end',class:'k'},lab[i]);
+  const r=el(svg,'rect',{x:L,y,width:Math.max(2,X(d.People)-L),height:26,rx:2,fill:ceil?V('mute'):V('s2')});hover(c,r,`<b>${lab[i]}</b><br>${fmt(d.People)} people`);
+  el(svg,'text',{x:X(d.People)+8,y:y+18,class:'v'},d.People===0?'about 0':fmt(d.People))});
+ el(svg,'line',{x1:L,x2:L,y1:14,y2:H-14,stroke:V('axis')})})();
+/* ---- 3: county reach ---- */
+(function(){const rows=CO.slice().sort((a,b)=>b.FoodInsecurePersons-a.FoodInsecurePersons),totFI=rows.reduce((a,x)=>a+x.FoodInsecurePersons,0),totEl=rows.reduce((a,x)=>a+x.IncomeEligibleFoodInsecure,0);
+ const all=rows.concat([{County:'Rhode Island',FoodInsecurePersons:totFI,IncomeEligibleFoodInsecure:totEl,AboveSnapLimit:totFI-totEl,state:1}]);
+ const W=720,L=190,R=16,rh=44,T=40,H=T+all.length*rh+10,c=mk('c3',W,H,'Stacked bar chart of share of food insecure people at or below versus above the SNAP income limit by county'),svg=c.svg,X=p=>L+p*(W-L-R);
+ el(svg,'rect',{x:L,y:10,width:12,height:12,rx:2,fill:V('s2')});el(svg,'text',{x:L+18,y:21,class:'k'},'At or below SNAP limit');
+ el(svg,'rect',{x:L+190,y:10,width:12,height:12,rx:2,fill:V('mute')});el(svg,'text',{x:L+208,y:21,class:'k'},'Above SNAP limit');
+ all.forEach((d,i)=>{const y=T+i*rh+(d.state?8:0),p=d.IncomeEligibleFoodInsecure/d.FoodInsecurePersons;
+  el(svg,'text',{x:L-10,y:y+14,'text-anchor':'end',class:d.state?'v':'k'},d.County);el(svg,'text',{x:L-10,y:y+29,'text-anchor':'end'},fmt(d.FoodInsecurePersons)+' food insecure');
+  const a=el(svg,'rect',{x:L,y,width:X(p)-L,height:28,fill:V('s2')}),b=el(svg,'rect',{x:X(p),y,width:X(1)-X(p),height:28,fill:V('mute')});
+  el(svg,'text',{x:L+8,y:y+19,class:'v',style:'fill:#fff'},Math.round(100*p)+'%');el(svg,'text',{x:X(1)-8,y:y+19,'text-anchor':'end',class:'v'},Math.round(100*(1-p))+'%');
+  const h=`<b>${d.County}</b><br>${fmt(d.IncomeEligibleFoodInsecure)} at or below the limit<br>${fmt(d.AboveSnapLimit)} above the limit`;hover(c,a,h);hover(c,b,h)});
+ el(svg,'line',{x1:L,x2:W-R,y1:T+rows.length*rh+2,y2:T+rows.length*rh+2,stroke:V('grid')})})();
+/* ---- 4: break-even vs error-rate savings ---- */
+(function(){const W=720,H=380,L=60,R=210,T=20,B=76,c=mk('c4',W,H,'Bar chart of break-even annual program budget with reference lines for error-rate savings'),svg=c.svg,Y=v=>H-B-v/30e6*(H-B-T);
+ const sc=[[10,50],[25,50],[50,50],[75,50]].map(([e,r])=>S.find(s=>s.StillEligiblePct===e&&s.ReEnrolledOfEligiblePct===r)),gw=(W-L-R)/sc.length;
+ for(let v=0;v<=30e6;v+=10e6){el(svg,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:v?V('grid'):V('axis')});el(svg,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},'$'+v/1e6+'M')}
+ sc.forEach((d,i)=>{const gx=L+i*gw+gw/2,v=d.BreakEvenBudget_15pctStateShare,y=Y(v),r=el(svg,'rect',{x:gx-32,y,width:64,height:H-B-y,rx:2,fill:V('s2')});
+  hover(c,r,`<b>${fmt(d.PeopleRecovered)} people recovered</b><br>Break-even budget ${mil(v)} a year<br>(${d.StillEligiblePct}% still eligible, ${d.ReEnrolledOfEligiblePct}% re-enrolled)`);
+  if(H-B-y>=26)el(svg,'text',{x:gx,y:y+18,'text-anchor':'middle',class:'v',style:'fill:#fff'},mil(v));else el(svg,'text',{x:gx,y:y-6,'text-anchor':'middle',class:'v'},mil(v));el(svg,'text',{x:gx,y:H-B+18,'text-anchor':'middle',class:'k'},fmt(d.PeopleRecovered)+' people');
+  el(svg,'text',{x:gx,y:H-B+34,'text-anchor':'middle'},d.StillEligiblePct+'% eligible,');el(svg,'text',{x:gx,y:H-B+48,'text-anchor':'middle'},d.ReEnrolledOfEligiblePct+'% re-enrolled')});
+ [[EC[1].SavingVs15pct,'Savings if the cost-share bracket falls 15% to 10%'],[EC[2].SavingVs15pct,'Savings if it falls 15% to 5%']].forEach(([v,t])=>{
+  el(svg,'line',{x1:L,x2:W-R+8,y1:Y(v),y2:Y(v),stroke:V('ref'),'stroke-width':1.5,'stroke-dasharray':'6 4'});
+  el(svg,'text',{x:W-R+14,y:Y(v)-4,class:'v',style:'fill:var(--ref)'},mil(v)+' a year');el(svg,'text',{x:W-R+14,y:Y(v)+11,style:'fill:var(--ref)'},t.length>34?t.slice(0,t.lastIndexOf(' ',34)):t);
+  if(t.length>34)el(svg,'text',{x:W-R+14,y:Y(v)+25,style:'fill:var(--ref)'},t.slice(t.lastIndexOf(' ',34)+1))})})();
+/* embedding: hide the page title and tell the parent page how tall this content is */
+if(/embed/.test(location.search))document.body.classList.add("embed");
+function postH(){try{parent.postMessage({o2h:document.body.offsetHeight},"*")}catch(e){}}
+addEventListener("load",postH);addEventListener("resize",postH);
+</script></body></html>

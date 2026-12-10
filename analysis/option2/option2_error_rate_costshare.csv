@@ -1,0 +1,5 @@
+"Bracket","StateShareOfBenefits","AnnualStateCost","SavingVs15pct"
+"15% share (10%+ error rate)","0.15","40833461","0"
+"10% share (8-9.99%)","0.1","27222307","13611154"
+"5% share (6-7.99%)","0.05","13611154","27222307"
+"0% share (under 6%)","0","0","40833461"

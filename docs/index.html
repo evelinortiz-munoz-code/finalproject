@@ -100,7 +100,8 @@
   <a href="#background">Background</a>
   <a href="#news">Current News</a>
   <a href="#data">Data</a>
-  <a href="#analysis">Analysis</a>
+  <a href="#analysis">Option 1 Analysis</a>
+  <a href="#analysis-option2">Option 2 Analysis</a>
   <a href="#policy-options">Policy Options</a>
   <a href="#sources">Sources</a>
 </div></nav>
@@ -209,7 +210,7 @@
 
 <section id="analysis">
   <h2>Analysis: State-Funded SNAP Backfill</h2>
-  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series, plus county-level food insecurity from Feeding America. Preliminary: Options 2 and 3 have not been analyzed yet.</p>
+  <p class="lede">A quantitative look at Policy Option 1, using the USDA state tables and RI's monthly series, plus county-level food insecurity from Feeding America. Preliminary: Option 3 has not been analyzed yet. See the Option 2 analysis below.</p>
 
   <div class="grid">
     <div class="card stat"><div class="n bad">24,674</div><div class="l">Participants lost, June 2025 to June 2026</div></div>
@@ -252,7 +253,7 @@
 
   <h3>Food insecurity by county, 2024</h3>
   <p class="lede" style="margin-bottom:12px">Where food insecurity is concentrated across Rhode Island's five counties, from Feeding America's Map the Meal Gap (2024 data, the most recent available).</p>
-  <iframe class="mapframe" src="county_food_insecurity_map.html" title="Interactive map of food insecurity by Rhode Island county, 2024" loading="lazy"></iframe>
+  <iframe id="mapframe" class="mapframe" src="county_food_insecurity_map.html?embed" title="Interactive map of food insecurity by Rhode Island county, 2024" loading="lazy"></iframe>
   <ul class="plain" style="margin-top:12px">
     <li><strong>Providence County is the center of need:</strong> a 15.5% food insecurity rate (the highest in the state) and about 70% of Rhode Island's 146,320 food insecure people (103,110).</li>
     <li><strong>Child food insecurity is highest in Providence (20.8%) and Newport (17.6%),</strong> even though Newport's overall rate is middling (10.6%).</li>
@@ -272,6 +273,52 @@
     </ol>
   </details>
   <p class="note"><a href="Option1_Analysis_Summary.pdf">Download the 3-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option1_analysis.ps1">Script</a></p>
+</section>
+
+<section id="analysis-option2">
+  <h2>Analysis: Enrollment, Retention, and Access (Option 2)</h2>
+  <p class="lede">A quantitative look at Policy Option 2. How many of the 24,674 participants Rhode Island lost are still eligible is unknown, so the results are scenarios, not forecasts.</p>
+
+  <div class="grid">
+    <div class="card stat"><div class="n">5%–35%</div><div class="l">Share of the monthly SNAP loss Option 2 could recover in mid-range scenarios (full range tested: 2% to 52%)</div></div>
+    <div class="card stat"><div class="n">54%</div><div class="l">Share of Rhode Island's food insecure people at or below the SNAP income limit, the most Option 2 can reach</div></div>
+    <div class="card stat"><div class="n">~$2,000</div><div class="l">Most Option 2 can spend per person recovered per year and still cost less than a full backfill ($2,361 per person; $2,007 after a 15% state benefit share)</div></div>
+    <div class="card stat"><div class="n">$13.6M+</div><div class="l">Yearly state savings if error-rate work lowered Rhode Island's cost-share bracket from 15% to 10% (bracket unverified)</div></div>
+  </div>
+
+  <h3>Key findings</h3>
+  <ul class="plain">
+    <li><strong>Recovery is a range.</strong> If 25–50% of lost participants are still eligible and half of them are re-enrolled, Option 2 recovers 3,084–6,168 people and restores $7.3M–$14.6M a year in federal benefits (12–23% of the monthly loss). Even the most optimistic case tested recovers about half the loss.</li>
+    <li><strong>It is unclear how much of the loss is specific to Rhode Island.</strong> RI's decline beyond the US total is about 6,550 people and beyond the median state about 12,340. Beyond Connecticut and Massachusetts it is about zero, because they fell by a similar amount. If neighbors lost as many people, federal rule changes may explain most of the drop.</li>
+    <li><strong>Option 2 has a reach ceiling.</strong> 46% of Rhode Island's food insecure people are above the SNAP income limit. Providence has 76% of the income-eligible group (59,804), while most food insecure people in Bristol (67%) and Newport (61%) are above the limit.</li>
+    <li><strong>The error rate could help pay for it.</strong> At June 2026 benefit levels, moving down a cost-share bracket under H.R. 1 would save the state about $13.6M a year (15% to 10%) or $27.2M (to 5%). See the <a href="#background">error-rate explainer</a> for the rules and caveats.</li>
+  </ul>
+
+  <h3>Charts</h3>
+  <iframe id="o2frame" class="mapframe" style="height:2300px" src="option2_charts.html?embed" title="Charts for the Option 2 analysis: re-enrollment scenarios, addressable pool, county reach, and break-even budget" loading="lazy"></iframe>
+
+  <div class="callout">
+    <h4>What this suggests for Option 2</h4>
+    <ul>
+      <li>It is a cost-effective base, but it cannot be the whole answer: it only helps people who are still eligible, so it works best paired with a targeted state benefit (Option 1) and local food access (Option 3).</li>
+      <li>Its fiscal case is stronger than the one-pager says because of potential error-rate savings, but that depends on Rhode Island's actual rate and bracket, and on reducing errors without increasing case closures.</li>
+      <li>The biggest unknown is why people left. RI Department of Human Services case-closure reasons would replace the scenarios with data.</li>
+    </ul>
+  </div>
+  <p class="note">Break-even budgets are limits on spending, not cost estimates for Option 2, and use average benefits. The error-rate savings assume Rhode Island is in the top (15%) bracket, which is based on a reported FY2025 rate of about 12.4% that has not been verified. The county reach figures are Feeding America's 2024 modeled estimates and consider income only.</p>
+
+  <details class="methods">
+    <summary>Methods, simplified</summary>
+    <ol>
+      <li><strong>Size the loss:</strong> 24,674 participants (141,802 to 117,128), worth $5.2M a month at about $197 per person.</li>
+      <li><strong>Scenarios:</strong> test 10–75% of lost participants still eligible and 25–75% of those re-enrolled.</li>
+      <li><strong>State-specific part:</strong> compare Rhode Island's decline with the US total, the median state, and neighboring states.</li>
+      <li><strong>Break-even cost:</strong> compare cost per person recovered with a full backfill ($196.78 × 12), with and without a 15% state benefit share.</li>
+      <li><strong>Who can be reached:</strong> use Feeding America's 2024 county data on food insecure people at or below versus above the SNAP income limit.</li>
+      <li><strong>Error-rate savings:</strong> apply the H.R. 1 cost-share brackets (0/5/10/15%) to June 2026 benefits annualized ($272M).</li>
+    </ol>
+  </details>
+  <p class="note"><a href="Option2_Analysis_Summary.pdf">Download the 4-page summary (PDF)</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/tree/main/analysis/option2">Analysis files</a> · <a href="https://github.com/evelinortiz-munoz-code/finalproject/blob/main/scripts/option2_scripts/option2_analysis.ps1">Script</a></p>
 </section>
 
 <section id="policy-options">
@@ -351,7 +398,7 @@
       </tbody>
     </table></div>
     <div class="bottom"><strong>Bottom line:</strong> This is the lowest-cost way to recover benefits for eligible households and the easiest to defend fiscally. It cannot help people who lost eligibility, so it works best as a base that pairs with a targeted benefit option.</div>
-    <p class="note">The share of the 26,000 who lost SNAP but remain eligible is unknown and should be estimated from DHS data. <a href="Option2_Enrollment_Retention_OnePager.pdf">Original one-pager (PDF)</a></p>
+    <p class="note">The share of the 26,000 who lost SNAP but remain eligible is unknown and should be estimated from DHS data; see the <a href="#analysis-option2">Option 2 analysis</a> for scenarios. <a href="Option2_Enrollment_Retention_OnePager.pdf">Original one-pager (PDF)</a></p>
   </div>
 
   <div class="card opt" id="option3">
@@ -542,6 +589,14 @@
     P.forEach(function (p, i) { if (i % 3 === 0 || i === n - 1) s += '<text x="' + X(i) + '" y="' + (H - 22) + '" text-anchor="middle">' + p[0] + '</text>'; });
     document.getElementById("monthly").innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + s + '</svg>';
   })();
+</script>
+<script>
+  // Embedded chart pages report their own height so they never clip
+  addEventListener("message", function (e) {
+    if (!e.data) return;
+    if (e.data.o2h) document.getElementById("o2frame").style.height = (e.data.o2h + 4) + "px";
+    if (e.data.mapH) document.getElementById("mapframe").style.height = (e.data.mapH + 4) + "px";
+  });
 </script>
 </body>
 </html>

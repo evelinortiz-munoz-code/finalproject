@@ -20,10 +20,10 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--ink);font-size:19px
 .panel dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:13px}.panel dt{color:var(--ink2)}.panel dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);margin-top:6px}.legend i{flex:1;height:10px;border-radius:5px;border:1px solid var(--axis)}
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right;font-variant-numeric:tabular-nums}th{color:var(--ink2);font-weight:600;font-size:12px}th:first-child,td:first-child{text-align:left}tfoot td{font-weight:700}
-.tw{overflow-x:auto}
+.tw{overflow-x:auto}.embed .top{display:none}.embed main{padding-top:8px}
 </style></head><body><main>
-<h1>Food insecurity by county, Rhode Island, 2024</h1>
-<p class="sub">Source: Feeding America, Map the Meal Gap 2026 (2024 data). Modeled county estimates.</p>
+<h1 class="top">Food insecurity by county, Rhode Island, 2024</h1>
+<p class="sub top">Source: Feeding America, Map the Meal Gap 2026 (2024 data). Modeled county estimates.</p>
 <div class="tabs" role="group" aria-label="Map measure" id="tabs"></div>
 <div class="grid">
   <div><svg id="map" viewBox="0 0 720 560" role="img" aria-label="Choropleth map of Rhode Island counties colored by the selected food insecurity measure"></svg>
@@ -103,4 +103,7 @@ document.getElementById('tbl').innerHTML='<thead><tr><th>County</th><th>Overall 
  rowsD.map(d=>`<tr><td>${d.County}</td><td>${pct(d.FoodInsecurityRate)}</td><td>${fmt(d.FoodInsecurePersons)}</td><td>${pct(d.ChildFoodInsecurityRate)}</td><td>${fmt(d.FoodInsecureChildren)}</td><td>${pct(d.PctFI_AboveSnapThreshold)}</td><td>${usd(d.AnnualFoodBudgetShortfall)}</td></tr>`).join('')+
  `</tbody><tfoot><tr><td>Rhode Island (sum)</td><td></td><td>${fmt(sum('FoodInsecurePersons'))}</td><td></td><td>${fmt(sum('FoodInsecureChildren'))}</td><td></td><td>${usd(sum('AnnualFoodBudgetShortfall'))}</td></tr></tfoot>`;
 render();
+if(/embed/.test(location.search))document.body.classList.add("embed");
+function postH(){try{parent.postMessage({mapH:document.body.offsetHeight},"*")}catch(e){}}
+addEventListener("load",postH);addEventListener("resize",postH);
 </script></body></html>
