@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Option 1 Analysis Summary</title>
+<style>
+@page{size:Letter;margin:0.6in}
+:root{--ink:#191919;--ink2:#555;--grid:#e6e6e6;--axis:#bdbdbd;--hl:#257de0;--mute:#c9c9c9;--ref:#191919;--surface:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:10.5pt/1.45 "Segoe UI",system-ui,sans-serif}
+h1{font-size:20pt;margin:0 0 2px}h2{font-size:13pt;margin:18px 0 6px;border-bottom:2px solid var(--hl);padding-bottom:2px}h3{font-size:11pt;margin:12px 0 4px}
+.sub{color:var(--ink2);font-size:9.5pt;margin:0}p{margin:4px 0}ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}
+.box{background:#eef4fc;border-left:4px solid var(--hl);padding:8px 12px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:6px 0}th,td{padding:4px 8px;border-bottom:1px solid var(--grid);text-align:right}th{background:#1f3a5f;color:#fff}th:first-child,td:first-child{text-align:left}
+.note{color:var(--ink2);font-size:8.5pt}.pb{break-before:page}.keep{break-inside:avoid}
+svg{width:100%;height:auto;display:block}#c2{width:78%;margin:0 auto}svg text{fill:#555;font-size:11px}svg .val{fill:#191919;font-weight:600}
+</style></head><body>
+<h1>Option 1: State-Funded SNAP Backfill</h1>
+<p class="sub">Analysis summary &middot; Rhode Island SNAP participation, June 2025 &rarr; June 2026 &middot; USDA data as of Sept 11, 2026</p>
+
+<div class="box"><b>Bottom line.</b> Rhode Island lost about <b>24,700 SNAP participants</b> and <b>$5.2M a month</b> ($62.6M annualized) in a year. A backfill would cost roughly <b>$15M&ndash;$90M a year</b> depending on how many people it covers and how long the losses continue. Because 93% of the loss is people leaving the rolls, and June 2026 looks like a one-month step rather than a slide, a <b>targeted</b> backfill is better supported by the data than a full one.</div>
+
+<h2>Key findings</h2>
+<ol>
+<li><b>RI is a high-decline state, not an extreme one.</b> Participants fell 17.4% (benefits &minus;18.7%), 10th largest of 51 states and about twice the median state (&minus;8.7%). The US fell 12.8%, or about 11.9% without Arizona (&minus;52.5%). In New England only Massachusetts (&minus;17.6%) and Connecticut (&minus;15.8%) are close.</li>
+<li><b>The loss is mostly fewer people.</b> 93% of the dollar loss ($4.86M/mo) comes from people leaving; 7% ($0.36M/mo) from lower benefits per person ($196.78 &rarr; $193.68). Massachusetts lost the same share of people but only 8.6% of benefit dollars; RI lost 18.7%.</li>
+<li><b>June 2026 looks like a step.</b> RI lost 5,337 participants in that month alone &mdash; about 3&times; the typical monthly drop (~1,760 from Jul 2025 to May 2026) and well above the next worst month (3,433 in Nov 2025). The data cannot say why; check against RI DHS's timeline of rule changes.</li>
+<li><b>Part of the decline is RI-specific.</b> RI's decline beyond the national rate is about 6,550 people, or about $1.3M/mo ($15.5M/yr) &mdash; the smallest defensible backfill.</li>
+</ol>
+
+<h2>Methods, simplified</h2>
+<ol>
+<li><b>Data.</b> State-level SNAP participants and benefit dollars for June 2025 and June 2026 (USDA CSVs), plus RI's monthly series Oct 2024&ndash;Jun 2026 from the FY25 and FY26 workbooks.</li>
+<li><b>Compare states.</b> Percent change in participants and benefits for all 50 states + DC; rank RI and compare to the US total, the median state and New England.</li>
+<li><b>Look at timing.</b> Plot RI's monthly participants and the month-over-month change to see whether the drop is gradual or a sudden step.</li>
+<li><b>Split the dollar loss.</b> Caseload effect = people lost &times; June 2025 average benefit. Benefit-level effect = drop in average benefit &times; people remaining.</li>
+<li><b>Price the backfill.</b> Annual cost = people lost &times; <b>share covered</b> &times; <b>share of benefit replaced</b> &times; $196.78 &times; 12. Run at 100/75/50/25% coverage and 100/75/50% replacement. Two forward scenarios: loss stays at June 2026 level, or keeps growing at the post-June-2025 pace (~2,056 people/mo) for 12 months.</li>
+</ol>
+<p class="note">Everything is reproducible with <code>scripts/option1_analysis.ps1</code>; results are in the <code>analysis/</code> folder.</p>
+
+<h2 class="pb">Cost scenarios</h2>
+<table class="keep"><tr><th>Scenario</th><th>Annual cost</th><th>Share of loss recovered</th></tr>
+<tr><td>Cover only RI's excess decline vs the US</td><td>$15.5M</td><td>25%</td></tr>
+<tr><td>Cover 25% of lost people, full benefit</td><td>$14.6M</td><td>23%</td></tr>
+<tr><td>Cover 50% of lost people, half benefit</td><td>$14.6M</td><td>23%</td></tr>
+<tr><td>Cover 100% of lost people, half benefit</td><td>$29.1M</td><td>47%</td></tr>
+<tr><td>Cover 50% of lost people, full benefit</td><td>$29.1M</td><td>47%</td></tr>
+<tr><td>Full caseload backfill (loss holds at June 2026 level)</td><td>$58.3M</td><td>93%</td></tr>
+<tr><td>Full caseload backfill (decline continues 12 more months)</td><td>$89.8M</td><td>&mdash;</td></tr>
+</table>
+<p class="note">A full backfill is about $2,360 per person per year ($1,180 at half benefits). The "share recovered" column is out of the full $5.22M/mo loss, so full caseload replacement reaches 93%, not 100%, because it does not restore the lower per-person benefit. The "excess decline" row is $1.29M/mo of the $5.22M loss, rounded to 25%. The Option 1 one-pager's "$6M/mo, $72M/yr" is higher than the data supports ($5.2M/mo, $62.6M/yr); its $72M lies between the flat and continuing-decline scenarios. Administration costs are not included.</p>
+
+<h2>Charts</h2>
+<div class="keep"><h3>RI SNAP participants by month</h3><div id="c1"></div>
+<p class="note">Y-axis starts at 100,000. Dec 2024&ndash;Mar 2025 values repeat exactly (147,940 / 146,390) and look estimated; June 2025 is a cleaner baseline.</p></div>
+
+<div class="pb"><h3>Change in SNAP participants by state, June 2025 &rarr; June 2026</h3><div id="c2"></div>
+<p class="note">US total includes Arizona (&minus;52.5%); excluding Arizona the US change is about &minus;11.9%.</p></div>
+
+<h2 class="keep">Limits and what to get next</h2>
+<ul>
+<li><b>Window mismatch.</b> The one-pagers cite &minus;18.5% (about 26,000) for July 2025&ndash;Aug 2026. The folder's data end in June 2026, so this report uses June-to-June (&minus;17.4%, 24,674). Pick one window and reconcile.</li>
+<li><b>Cause is unknown.</b> The data show how many people left, not why. A backfill is best targeted using DHS case-closure reasons (work requirement, immigrant status, procedural).</li>
+<li><b>No household-level data.</b> A state minimum benefit or eligibility-based targeting cannot be modeled from these files.</li>
+<li><b>Prices are averages.</b> All costs use the June 2025 average benefit per person; lost participants may differ from the average.</li>
+<li><b>Next step.</b> Run the same scenario grid for Option 2, which depends on the unknown share of lost participants who are still eligible.</li>
+</ul>
+<div id="t1" hidden></div><div id="t2" hidden></div>
+<script>
+const M=/*MONTHLY*/, S=/*STATES*/, US=-12.8;
+/*CHARTJS*/
+</script></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhode Island SNAP decline: monthly series and state comparison</title>
+<style>
+:root{color-scheme:light;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e6e6e6;--axis:#bdbdbd;--hl:#257de0;--mute:#c9c9c9;--ref:#191919}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#333;--axis:#555;--hl:#338ced;--mute:#555;--ref:#efefef}}
+body{margin:0;background:var(--surface);color:var(--ink);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:32px 0 2px}
+.sub{color:var(--ink2);margin:0 0 8px;font-size:13px}.cav{color:var(--ink2);font-size:12px;margin:6px 0 0}
+.chart{position:relative}svg{width:100%;height:auto;display:block}svg text{fill:var(--ink2);font-size:11px}
+svg .val{fill:var(--ink);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px #0003;display:none;white-space:nowrap;z-index:2}
+details{margin-top:8px;font-size:12px;color:var(--ink2)}table{border-collapse:collapse;margin-top:6px}td,th{padding:2px 10px;text-align:right;border-bottom:1px solid var(--grid)}th:first-child,td:first-child{text-align:left}
+</style></head><body><main>
+<h1>Rhode Island SNAP decline</h1>
+<p class="sub">Source: USDA FNS SNAP data bank, data as of Sept 11, 2026. Participants = persons (P-EBT excluded).</p>
+
+<h2>Monthly SNAP participants, Oct 2024 – Jun 2026</h2>
+<p class="sub">Persons participating each month (top) and change from the prior month (bottom).</p>
+<div class="chart" id="c1"></div>
+<p class="cav">Y-axis starts at 100,000. Dec 2024–Mar 2025 values repeat exactly (147,940 / 146,390) and look estimated; June 2025 is a cleaner baseline. Data end June 2026.</p>
+<details><summary>Table view</summary><div id="t1"></div></details>
+
+<h2>Change in SNAP participants by state, June 2025 → June 2026</h2>
+<p class="sub">50 states + DC, sorted by size of decline. Rhode Island ranks 10th of 51; median state −8.7%.</p>
+<div class="chart" id="c2"></div>
+<p class="cav">US total includes Arizona (−52.5%); excluding Arizona the US change is about −11.9%.</p>
+<details><summary>Table view</summary><div id="t2"></div></details>
+</main>
+<script>
+const M=[{"Month":"Oct 2024","Persons":144533,"Cost":29254811,"MoM":null},{"Month":"Nov 2024","Persons":144210,"Cost":29293122,"MoM":-323},{"Month":"Dec 2024","Persons":147940,"Cost":28106834,"MoM":3730},{"Month":"Jan 2025","Persons":146390,"Cost":29124567,"MoM":-1550},{"Month":"Feb 2025","Persons":147940,"Cost":29868273,"MoM":1550},{"Month":"Mar 2025","Persons":146390,"Cost":29239093,"MoM":-1550},{"Month":"Apr 2025","Persons":144225,"Cost":28675608,"MoM":-2165},{"Month":"May 2025","Persons":142726,"Cost":28216585,"MoM":-1499},{"Month":"Jun 2025","Persons":141801,"Cost":27903242,"MoM":-925},{"Month":"Jul 2025","Persons":140646,"Cost":27792358,"MoM":-1155},{"Month":"Aug 2025","Persons":139486,"Cost":27526053,"MoM":-1160},{"Month":"Sep 2025","Persons":137753,"Cost":27400513,"MoM":-1733},{"Month":"Oct 2025","Persons":135579,"Cost":27592511,"MoM":-2174},{"Month":"Nov 2025","Persons":132146,"Cost":26615602,"MoM":-3433},{"Month":"Dec 2025","Persons":130564,"Cost":26197349,"MoM":-1582},{"Month":"Jan 2026","Persons":129485,"Cost":25313938,"MoM":-1079},{"Month":"Feb 2026","Persons":127709,"Cost":25328308,"MoM":-1776},{"Month":"Mar 2026","Persons":125256,"Cost":24738474,"MoM":-2453},{"Month":"Apr 2026","Persons":123752,"Cost":24264596,"MoM":-1504},{"Month":"May 2026","Persons":122465,"Cost":24231211,"MoM":-1287},{"Month":"Jun 2026","Persons":117128,"Cost":22685256,"MoM":-5337}], S=[{"State":"Alabama","Persons25":732974,"Persons26":648952,"PersonsPct":-11.5,"BenPct":-11.9},{"State":"Alaska","Persons25":66572,"Persons26":70043,"PersonsPct":5.2,"BenPct":-5.8},{"State":"Arizona","Persons25":886806,"Persons26":421147,"PersonsPct":-52.5,"BenPct":-51.9},{"State":"Arkansas","Persons25":241210,"Persons26":219739,"PersonsPct":-8.9,"BenPct":-10},{"State":"California","Persons25":5477070,"Persons26":5111720,"PersonsPct":-6.7,"BenPct":-5.4},{"State":"Colorado","Persons25":614911,"Persons26":574650,"PersonsPct":-6.5,"BenPct":-7.9},{"State":"Connecticut","Persons25":361655,"Persons26":304528,"PersonsPct":-15.8,"BenPct":-16},{"State":"Delaware","Persons25":118767,"Persons26":101658,"PersonsPct":-14.4,"BenPct":-15.2},{"State":"District of Columbia","Persons25":140716,"Persons26":131767,"PersonsPct":-6.4,"BenPct":-7.1},{"State":"Florida","Persons25":2928851,"Persons26":2358796,"PersonsPct":-19.5,"BenPct":-26.7},{"State":"Georgia","Persons25":1472812,"Persons26":1196489,"PersonsPct":-18.8,"BenPct":-17.5},{"State":"Hawaii","Persons25":164878,"Persons26":158656,"PersonsPct":-3.8,"BenPct":-10.8},{"State":"Idaho","Persons25":132534,"Persons26":121642,"PersonsPct":-8.2,"BenPct":-7.2},{"State":"Illinois","Persons25":1869744,"Persons26":1519111,"PersonsPct":-18.8,"BenPct":-21},{"State":"Indiana","Persons25":580902,"Persons26":488244,"PersonsPct":-16,"BenPct":-14.6},{"State":"Iowa","Persons25":266947,"Persons26":242235,"PersonsPct":-9.3,"BenPct":-8.5},{"State":"Kansas","Persons25":186560,"Persons26":162058,"PersonsPct":-13.1,"BenPct":-12.5},{"State":"Kentucky","Persons25":593934,"Persons26":556517,"PersonsPct":-6.3,"BenPct":-10.4},{"State":"Louisiana","Persons25":791032,"Persons26":626575,"PersonsPct":-20.8,"BenPct":-18.9},{"State":"Maine","Persons25":163056,"Persons26":148906,"PersonsPct":-8.7,"BenPct":-7.5},{"State":"Maryland","Persons25":665084,"Persons26":624548,"PersonsPct":-6.1,"BenPct":-5.4},{"State":"Massachusetts","Persons25":1079234,"Persons26":889327,"PersonsPct":-17.6,"BenPct":-8.6},{"State":"Michigan","Persons25":1474701,"Persons26":1328896,"PersonsPct":-9.9,"BenPct":-10.1},{"State":"Minnesota","Persons25":448841,"Persons26":430593,"PersonsPct":-4.1,"BenPct":-1.5},{"State":"Mississippi","Persons25":356756,"Persons26":312706,"PersonsPct":-12.3,"BenPct":-11.9},{"State":"Missouri","Persons25":660033,"Persons26":613127,"PersonsPct":-7.1,"BenPct":-9.1},{"State":"Montana","Persons25":80066,"Persons26":72094,"PersonsPct":-10,"BenPct":-8.3},{"State":"Nebraska","Persons25":149699,"Persons26":124299,"PersonsPct":-17,"BenPct":-16.4},{"State":"Nevada","Persons25":492270,"Persons26":372879,"PersonsPct":-24.3,"BenPct":-28},{"State":"New Hampshire","Persons25":75489,"Persons26":72932,"PersonsPct":-3.4,"BenPct":-3.1},{"State":"New Jersey","Persons25":821038,"Persons26":754543,"PersonsPct":-8.1,"BenPct":-7.6},{"State":"New Mexico","Persons25":458019,"Persons26":435290,"PersonsPct":-5,"BenPct":-5.5},{"State":"New York","Persons25":2955731,"Persons26":2720960,"PersonsPct":-7.9,"BenPct":-6.1},{"State":"North Carolina","Persons25":1350026,"Persons26":1245356,"PersonsPct":-7.8,"BenPct":-6.7},{"State":"North Dakota","Persons25":51179,"Persons26":52904,"PersonsPct":3.4,"BenPct":-6.4},{"State":"Ohio","Persons25":1437112,"Persons26":1317208,"PersonsPct":-8.3,"BenPct":-8.9},{"State":"Oklahoma","Persons25":691754,"Persons26":547574,"PersonsPct":-20.8,"BenPct":-23.4},{"State":"Oregon","Persons25":772310,"Persons26":697500,"PersonsPct":-9.7,"BenPct":-11.2},{"State":"Pennsylvania","Persons25":1941067,"Persons26":1714398,"PersonsPct":-11.7,"BenPct":-10.2},{"State":"Rhode Island","Persons25":141802,"Persons26":117128,"PersonsPct":-17.4,"BenPct":-18.7},{"State":"South Carolina","Persons25":570687,"Persons26":489699,"PersonsPct":-14.2,"BenPct":-14.5},{"State":"South Dakota","Persons25":75329,"Persons26":70332,"PersonsPct":-6.6,"BenPct":-5.4},{"State":"Tennessee","Persons25":682132,"Persons26":602167,"PersonsPct":-11.7,"BenPct":-12.6},{"State":"Texas","Persons25":3457259,"Persons26":2810903,"PersonsPct":-18.7,"BenPct":-19.3},{"State":"Utah","Persons25":174386,"Persons26":145780,"PersonsPct":-16.4,"BenPct":-17.1},{"State":"Vermont","Persons25":64094,"Persons26":58520,"PersonsPct":-8.7,"BenPct":-7.2},{"State":"Virginia","Persons25":813228,"Persons26":750364,"PersonsPct":-7.7,"BenPct":-15.6},{"State":"Washington","Persons25":903442,"Persons26":835317,"PersonsPct":-7.5,"BenPct":-7.9},{"State":"West Virginia","Persons25":269687,"Persons26":250742,"PersonsPct":-7,"BenPct":-6.2},{"State":"Wisconsin","Persons25":687133,"Persons26":653066,"PersonsPct":-5,"BenPct":-3.4},{"State":"Wyoming","Persons25":26927,"Persons26":25020,"PersonsPct":-7.1,"BenPct":-8}], US=-12.8;
+const NS='http://www.w3.org/2000/svg', fmt=n=>n.toLocaleString('en-US');
+const el=(p,t,a={},tx)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(tx!=null)e.textContent=tx;p.appendChild(e);return e};
+const css=v=>`var(--${v})`;
+function tipFor(box){const t=document.createElement('div');t.className='tip';box.appendChild(t);return t}
+function place(box,t,svg,x,y,html){const r=svg.getBoundingClientRect(),b=box.getBoundingClientRect(),k=r.width/svg.viewBox.baseVal.width;t.innerHTML=html;t.style.display='block';
+ let l=x*k+(r.left-b.left)+12;if(l+t.offsetWidth>b.width)l-=t.offsetWidth+24;t.style.left=Math.max(0,l)+'px';t.style.top=(y*k+(r.top-b.top)-8)+'px'}
+/* ---- Chart 1 ---- */
+(function(){const box=document.getElementById('c1'),W=720,H=470,L=58,R=70;
+ const svg=el(box,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Line chart of Rhode Island SNAP participants by month and a bar chart of monthly change'});
+ const n=M.length,band=(W-L-R)/n,X=i=>L+band*(i+.5);
+ // top panel
+ const t0=14,t1=270,lo=100000,hi=150000,Y=v=>t1-(v-lo)/(hi-lo)*(t1-t0);
+ for(let v=lo;v<=hi;v+=10000){el(svg,'line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:css('grid')});el(svg,'text',{x:L-8,y:Y(v)+4,'text-anchor':'end'},fmt(v))}
+ el(svg,'path',{d:M.map((m,i)=>(i?'L':'M')+X(i)+' '+Y(m.Persons)).join(''),fill:'none',stroke:css('hl'),'stroke-width':2,'stroke-linejoin':'round'});
+ const lx=X(n-1),ly=Y(M[n-1].Persons);el(svg,'circle',{cx:lx,cy:ly,r:4.5,fill:css('hl'),stroke:css('surface'),'stroke-width':2});
+ el(svg,'text',{x:lx+9,y:ly+4,class:'val'},fmt(M[n-1].Persons));
+ // bottom panel
+ const b0=330,b1=440,dlo=-6000,dhi=4000,D=v=>b1-(v-dlo)/(dhi-dlo)*(b1-b0);
+ el(svg,'text',{x:L,y:b0-10},'Change from prior month');
+ for(const v of [-6000,-3000,0,3000]){el(svg,'line',{x1:L,x2:W-R,y1:D(v),y2:D(v),stroke:v?css('grid'):css('axis')});el(svg,'text',{x:L-8,y:D(v)+4,'text-anchor':'end'},(v>0?'+':'')+fmt(v))}
+ M.forEach((m,i)=>{if(m.MoM==null)return;const hlt=m.Month==='Jun 2026',y0=D(0),y1=D(m.MoM);
+  el(svg,'rect',{x:X(i)-band*.3,width:band*.6,y:Math.min(y0,y1),height:Math.abs(y1-y0),rx:2,fill:hlt?css('hl'):css('mute')})});
+ const j=n-1;el(svg,'text',{x:X(j)-6,y:(D(0)+D(M[j].MoM))/2+4,'text-anchor':'end',class:'val'},fmt(M[j].MoM));
+ // x labels every 3 months
+ M.forEach((m,i)=>{if(i%3===0||i===n-1){const s=m.Month.split(' ');el(svg,'text',{x:X(i),y:H-12,'text-anchor':'middle'},s[0]+" '"+s[1].slice(2))}});
+ // hover
+ const tip=tipFor(box),cross=el(svg,'line',{y1:t0,y2:b1,stroke:css('axis'),'stroke-dasharray':'3 3',visibility:'hidden'});
+ const hit=el(svg,'rect',{x:L,y:0,width:W-L-R,height:H,fill:'transparent'});
+ hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(n-1,Math.floor((px-L)/band)));
+  const m=M[i];cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('visibility','visible');
+  place(box,tip,svg,X(i),Y(m.Persons),`<b>${m.Month}</b><br>${fmt(m.Persons)} participants<br>$${fmt(Math.round(m.Cost/1e5)/10)}M benefits${m.MoM==null?'':`<br>${m.MoM>0?'+':''}${fmt(m.MoM)} vs prior month`}`)});
+ hit.addEventListener('mouseleave',()=>{tip.style.display='none';cross.setAttribute('visibility','hidden')});
+ document.getElementById('t1').innerHTML='<table><tr><th>Month</th><th>Participants</th><th>Benefits ($)</th><th>Change</th></tr>'+M.map(m=>`<tr><td>${m.Month}</td><td>${fmt(m.Persons)}</td><td>${fmt(m.Cost)}</td><td>${m.MoM==null?'':fmt(m.MoM)}</td></tr>`).join('')+'</table>';
+})();
+/* ---- Chart 2 ---- */
+(function(){const box=document.getElementById('c2'),rows=S.slice().sort((a,b)=>a.PersonsPct-b.PersonsPct),rh=14,T=22,L=118,R=60,W=720,H=T+rows.length*rh+30;
+ const lo=-55,hi=10,X=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+ const svg=el(box,'svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Bar chart of percent change in SNAP participants by state'});
+ for(let v=-50;v<=10;v+=10){el(svg,'line',{x1:X(v),x2:X(v),y1:T-6,y2:H-26,stroke:v?css('grid'):css('axis')});el(svg,'text',{x:X(v),y:H-10,'text-anchor':'middle'},(v>0?'+':'')+v+'%')}
+ el(svg,'line',{x1:X(US),x2:X(US),y1:T-6,y2:H-26,stroke:css('ref'),'stroke-dasharray':'4 3'});
+ el(svg,'text',{x:X(US)+4,y:T-9,class:'val'},'US −12.8%');
+ rows.forEach((s,i)=>{const y=T+i*rh,ri=s.State==='Rhode Island',x0=X(0),x1=X(s.PersonsPct);
+  el(svg,'text',{x:L-8,y:y+10,'text-anchor':'end',class:ri?'val':''},s.State);
+  el(svg,'rect',{x:Math.min(x0,x1),width:Math.abs(x1-x0),y:y+2,height:9,rx:2,fill:ri?css('hl'):css('mute')});
+  if(ri)el(svg,'text',{x:x1-6,y:y+10,'text-anchor':'end',class:'val'},s.PersonsPct+'%');if(s.State==='Arizona')el(svg,'text',{x:x1+6,y:y+10,class:'val'},s.PersonsPct+'%')});
+ const tip=tipFor(box);
+ rows.forEach((s,i)=>{const y=T+i*rh,r=el(svg,'rect',{x:0,y:y,width:W,height:rh,fill:'transparent'});
+  r.addEventListener('mousemove',()=>place(box,tip,svg,X(s.PersonsPct),y,`<b>${s.State}</b><br>Participants ${s.PersonsPct}% (${fmt(s.Persons25)} → ${fmt(s.Persons26)})<br>Benefits ${s.BenPct}%`));
+  r.addEventListener('mouseleave',()=>tip.style.display='none')});
+ document.getElementById('t2').innerHTML='<table><tr><th>State</th><th>Jun 2025</th><th>Jun 2026</th><th>Participants</th><th>Benefits</th></tr>'+rows.map(s=>`<tr><td>${s.State}</td><td>${fmt(s.Persons25)}</td><td>${fmt(s.Persons26)}</td><td>${s.PersonsPct}%</td><td>${s.BenPct}%</td></tr>`).join('')+'</table>';
+})();
+</script></body></html>
