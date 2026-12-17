@@ -38,7 +38,7 @@
   .hero-stats span { font-size: .85rem; opacity: .85; }
   header .wrap, main, footer { max-width: 980px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
   header .wrap { padding: 0; }
-  h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; }
+  h1 { margin: 0 0 14px; font-size: clamp(2.3rem, 7vw, 3.8rem); font-weight: 700; line-height: 1.08; letter-spacing: -.015em; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
   header p { margin: 0; max-width: 62ch; opacity: .92; }
   nav { position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); z-index: 5; }
   nav .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 4px; }
@@ -46,9 +46,9 @@
   nav a:hover, nav a:focus-visible { border-bottom-color: var(--accent); }
   section { padding: 56px 0 40px; scroll-margin-top: 48px; }
   section:nth-of-type(even) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
-  h2 { position: relative; padding-bottom: 10px; }
-  h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 4px; border-radius: 2px; background: var(--harvest); }
-  h2 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { position: relative; padding-bottom: 14px; margin-bottom: 14px; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 72px; height: 5px; border-radius: 3px; background: var(--harvest); }
+  h2 { font-size: clamp(2rem, 4.5vw, 2.7rem); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; margin: 0 0 8px; }
   .lede { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
   .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
