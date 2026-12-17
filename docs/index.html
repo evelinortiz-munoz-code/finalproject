@@ -8,15 +8,25 @@
   :root {
     --bg: #f7f5f0; --card: #fff; --ink: #1d2733; --muted: #5d6b7a; --line: #e2ddd2;
     --accent: #1f5f8b; --accent-ink: #fff; --bad: #b3402a; --ri: #1f5f8b; --other: #b9c2cc;
+    --harvest: #d99a2b; --band: #ece6d8; --soft: #efebe1; --hero-a: #123e5e; --hero-b: #1f5f8b;
+    --shadow: 0 1px 2px rgba(29,39,51,.06), 0 6px 18px rgba(29,39,51,.08);
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #14191f; --card: #1c232b; --ink: #e8ecf0; --muted: #97a4b2; --line: #2b3541;
-            --accent: #6db3e0; --accent-ink: #0d1318; --bad: #ef8a73; --ri: #6db3e0; --other: #485564; }
+            --accent: #6db3e0; --accent-ink: #0d1318; --bad: #ef8a73; --ri: #6db3e0; --other: #485564;
+            --harvest: #e7b250; --band: #19202a; --soft: #222b35; --hero-a: #0f2a40; --hero-b: #1c4f74;
+            --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.35); }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
   a { color: var(--accent); }
-  header { background: var(--accent); color: var(--accent-ink); padding: 40px 16px 28px; }
+  header { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #fff; padding: 56px 16px 40px; border-bottom: 5px solid var(--harvest); }
+  header .eyebrow { margin: 0 0 10px; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--harvest); opacity: 1; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 12px 36px; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.25); }
+  .hero-stats div { min-width: 140px; }
+  .hero-stats b { display: block; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.05; color: #fff; }
+  .hero-stats b.warm { color: #ffb59c; }
+  .hero-stats span { font-size: .85rem; opacity: .85; }
   header .wrap, main, footer { max-width: 980px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
   header .wrap { padding: 0; }
   h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1.15; }
@@ -26,12 +36,20 @@
   nav .wrap { overflow-x: auto; } nav a { white-space: nowrap; }
   nav a { padding: 12px 14px; text-decoration: none; color: var(--ink); font-weight: 600; border-bottom: 3px solid transparent; }
   nav a:hover, nav a:focus-visible { border-bottom-color: var(--accent); }
-  section { padding: 36px 0 8px; scroll-margin-top: 48px; }
+  section { padding: 56px 0 40px; scroll-margin-top: 48px; }
+  section:nth-of-type(even) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+  h2 { position: relative; padding-bottom: 10px; }
+  h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 4px; border-radius: 2px; background: var(--harvest); }
   h2 { font-size: 1.6rem; margin: 0 0 4px; }
   .lede { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
   .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  .stat .n { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+  .card.stat { border: 0; border-top: 4px solid var(--accent); box-shadow: var(--shadow); padding: 18px 20px; }
+  .card.stat:has(.n.bad) { border-top-color: var(--bad); }
+  .card.prose, #background .cards .card { background: var(--soft); border-color: transparent; }
+  .news article { transition: transform .15s, box-shadow .15s; }
+  .news article:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .stat .n { font-size: 2.3rem; font-weight: 700; line-height: 1.1; }
   .stat .n.bad { color: var(--bad); }
   .stat .l { color: var(--muted); font-size: .9rem; margin-top: 4px; }
   h3 { font-size: 1.1rem; margin: 28px 0 10px; }
@@ -69,6 +87,8 @@
   .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; color: var(--muted); margin-top: 10px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
   .callout { border-left: 4px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; padding: 12px 16px; margin-top: 18px; border-top: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .callout.warm { border-left-color: var(--bad); }
+  .callout.warm h4 { color: var(--bad); }
   .callout h4 { margin: 0 0 6px; font-size: 1rem; }
   .callout ul { margin: 0; padding-left: 20px; }
   ul.plain { padding-left: 20px; margin: 0; }
@@ -80,7 +100,7 @@
   #background .readable { max-width: 760px; margin-left: auto; margin-right: auto; }
   #background .card.readable.prose p { font-size: 1.02rem; line-height: 1.7; margin-bottom: 14px; }
   #background .card.readable.prose p:last-child { margin-bottom: 0; }
-  #background .card.problem { max-width: none; border-left: 4px solid var(--accent); margin-bottom: 18px; }
+  #background .card.problem { max-width: none; border-left: 4px solid var(--bad); background: var(--card); box-shadow: var(--shadow); margin-bottom: 18px; }
   #background .card.problem h3 { margin: 0 0 8px; }
   #background .card.problem p { line-height: 1.7; }
   footer { color: var(--muted); font-size: .85rem; padding-top: 32px; padding-bottom: 48px; }
@@ -101,8 +121,14 @@
 <body>
 <header>
   <div class="wrap">
+    <p class="eyebrow">Decision memo companion site</p>
     <h1>Food Insecurity in Rhode Island</h1>
     <p>Food insecurity in Rhode Island is projected to worsen amid rising grocery prices and federal cuts to SNAP. This site collects recent news, program data, and the sources behind a decision memo for Rhode Island stakeholders and policymakers.</p>
+    <div class="hero-stats">
+      <div><b>1 in 3</b><span>households food insecure</span></div>
+      <div><b class="warm">−17.4%</b><span>SNAP participants, Jun 2025–Jun 2026</span></div>
+      <div><b>102,000+</b><span>sought emergency food, fall 2025</span></div>
+    </div>
   </div>
 </header>
 
