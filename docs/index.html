@@ -141,6 +141,15 @@
   .rec-grid > div.warn { border-left-color: var(--bad); }
   .rec-grid b { display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
   .rec-grid span { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+  .story { margin-top: 18px; border: 0; border-top: 5px solid var(--accent); box-shadow: var(--shadow); padding: 26px 28px; }
+  .story .tag { margin-bottom: 10px; }
+  .story h3 { margin: 0 0 14px; font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.2; }
+  .story > p { max-width: 74ch; font-size: 1.04rem; line-height: 1.7; margin: 0 0 12px; }
+  .story-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin: 18px 0; }
+  .story-grid > div { background: var(--soft); border-radius: 10px; padding: 16px 18px; border-top: 4px solid var(--accent); }
+  .story-grid > div.warn { border-top-color: var(--bad); }
+  .story-grid b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 1.1rem; margin-bottom: 6px; }
+  .story-grid p { margin: 0; font-size: .96rem; line-height: 1.6; }
   .mapframe { width: 100%; height: 780px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
   @media (max-width: 700px) { .mapframe { height: 1120px; } }
 </style>
@@ -619,6 +628,30 @@
       <div><b>Balance with</b><span>Option 3: Local Food Access</span></div>
       <div class="warn"><b>Watch</b><span>Burden on community resources</span></div>
     </div>
+  </div>
+
+  <div class="card story">
+    <span class="tag">Tell the story</span>
+    <h3>What this means for Rhode Islanders' food access</h3>
+    <p>Behind the numbers are households deciding what to cut when benefits shrink. About 117,000 Rhode Islanders were on SNAP in June 2026, roughly 24,700 fewer than a year earlier. The average benefit was about $194 per person a month, so a household of three that loses SNAP loses about $580 a month in groceries. That is an illustration built from the average, not any one family's benefit. It happens while one in three Rhode Island households is already food insecure.</p>
+
+    <div class="story-grid">
+      <div>
+        <b>If you are still eligible</b>
+        <p>People can lose SNAP over paperwork, a missed recertification, trouble documenting a work-requirement exemption, or a language barrier, even when they still need help (the data do not show how many left for these reasons). Option 2 puts caseworkers, community navigators, and simpler enrollment between those households and their benefits. In the page's scenarios, 3,100 to 6,200 people get back about $7.3M to $14.6M a year, roughly $2,400 per person, spent at local grocers.</p>
+      </div>
+      <div>
+        <b>If you are no longer eligible</b>
+        <p>Re-enrollment cannot help people who no longer qualify under the federal rules. Even in the scenarios above, 77% to 88% of the monthly loss stays unrecovered. For these households, Option 3 means food reaches them through pantries, mobile markets, and produce incentives in neighborhoods with few grocery stores.</p>
+      </div>
+      <div class="warn">
+        <b>What it takes to work</b>
+        <p>Pantries served about 84,400 people a month in 2024 and received over 102,000 requests in fall 2025. If half of the lost SNAP participants turned to them, clients would rise about 15% to roughly 96,700, close to that record. The recommendation only works if the state expands pantry capacity (food, storage, hours, and transportation) instead of leaving it to stretched nonprofits.</p>
+      </div>
+    </div>
+
+    <p>In practice, the recommendation asks the state to do two things at once: help eligible neighbors keep the benefits they have already earned, and make sure food is within reach for those who fall outside SNAP. The result is that fewer Rhode Island households face a month where the groceries run out before the money does.</p>
+    <p class="note">The re-enrollment figures are scenarios that assume 25% to 50% of lost participants are still eligible and half of them are re-enrolled, not forecasts. No data show why participants left SNAP. See the <a href="#analysis-option2">Option 2</a> and <a href="#analysis-option3">Option 3</a> analyses for the sources and assumptions.</p>
   </div>
 </section>
 
