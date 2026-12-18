@@ -86,3 +86,66 @@ I recommend pursuing Option 2: Enrollment and Retention, which primarily seeks t
 - Dictionary method: made keyword lists for each category so that agent coded the documents accordingly 
 - Discussion: For the most part, the AI agent was able to code the documents into the correct categories by the following publisher type categories: news organizations, community organizations, government agencies, and education institutions. However, the first attempt resulted in about 12 uncoded documents. I had to continuously revise the keywords list to further specify the categories. If anything, I didn't expect how much precision and clarification would be necessary for the keywords. It was also easy for the AI agent to mix up some of the categories, especially with certain food banks and government agencies. The dictionary method is helpful for perusing through large sets of documents, however it is essential to write clear keywords for each category. 
 
+
+
+# Reproducing the Analysis
+
+This section explains how to rebuild the numbers, charts, and report PDFs in `analysis/` from the data in `data/`. It describes what the repository actually contains, including the gaps, so you know what can and cannot be rerun.
+
+## Requirements
+
+| Tool | Needed for |
+|---|---|
+| Windows with PowerShell 5.1 | All `.ps1` scripts (paths are relative to the repo, so run them from any folder) |
+| Microsoft Excel (desktop) | Reading the `.xlsx` inputs through COM: `option1_analysis.ps1`, `build_county_map.ps1`, `extract_ri_county_trend.ps1`. Skip these if you reuse the committed CSVs |
+| Microsoft Edge at `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe` | Printing the report PDFs (the path is hardcoded in the build scripts) |
+
+
+## Inputs
+
+All raw inputs are in `data/`:
+
+- `snap_personsjune2026.csv`, `snap_benefitsjune2026.csv`: USDA state-level SNAP participation and benefits, June 2026 (retrieved Oct 13, 2026).
+- `FY25.xlsx`, `FY26.xlsx`: USDA monthly national and state data (retrieved Oct 13, 2026).
+- `MMG2026_Data_To_Share.zip`: Feeding America Map the Meal Gap county data, 2019 to 2024 (retrieved Oct 14, 2026).
+
+Retrieval dates, links, and methods are listed under "Data Section" above. USDA tables change when USDA revises them, so a fresh download may not match the figures in this repo. Use the files in `data/` to reproduce the published numbers.
+
+## Run order
+
+Run each command from the repository root. Every step writes into `analysis/`.
+
+**Option 1: state SNAP supplement**
+```
+powershell -File scripts/option1_analysis.ps1          # needs Excel; writes option1_state_comparison.csv, option1_ri_monthly.csv, option1_backfill_scenarios.csv
+powershell -File scripts/build_option1_charts.ps1      # option1_charts.html
+powershell -File scripts/build_option1_report.ps1      # option1_report.html and Option1_Analysis_Summary.pdf (needs Edge)
+```
+
+**County map** (also produces the county inputs that Options 2 and 3 use)
+```
+powershell -File scripts/map_scripts/build_county_map.ps1 -CountiesGeoJson <path to a US counties GeoJSON>
+```
+This needs Excel and a US counties GeoJSON from Census boundaries, which is not in the repo. Its outputs are committed (`analysis/map/ri_county_food_insecurity_2024.csv`, `ri_counties.geojson`, `county_food_insecurity_map.html`), so you can skip this step.
+
+**Option 2: enrollment and retention** (no Excel or network needed)
+```
+powershell -File scripts/option2_scripts/option2_analysis.ps1
+powershell -File scripts/option2_scripts/build_option2_outputs.ps1
+```
+
+**Option 3: local food access**
+```
+powershell -File scripts/option3_scripts/extract_ri_county_trend.ps1   # optional, needs Excel; its output is committed
+powershell -File scripts/option3_scripts/option3_analysis.ps1          # no Excel needed
+powershell -File scripts/option3_scripts/build_option3_outputs.ps1
+```
+
+Option 2 and Option 3 read `analysis/option1_state_comparison.csv` and `analysis/map/ri_county_food_insecurity_2024.csv`, so run Option 1 and the map first if you are rebuilding from raw data. The chart pages and reports are filled from the templates in `scripts/`, so edit a template and rerun its build script instead of editing the generated HTML in `analysis/`.
+
+## Known gaps and limits
+
+- **Hand-entered numbers.** The Rhode Island Community Food Bank figures in `option3_analysis.ps1` (84,400 clients a month in 2024, 102,000 requests in fall 2025, a 42.2M-meal gap, and the 2019 values) are typed in from the project summary `qualitative_data/Food_Insecurity_Rhode_Island.pdf`. They were not checked against the full Food Bank report.
+- **Assumptions, not data.** The share of lost participants who turn to pantries (10 to 100%) and the food-dollar stretch (1x to 3x) in Option 3 are scenario inputs set in the scripts.
+- **The website is not generated.** `index.html` and `docs/index.html` are written by hand, including the news list, the trend-chart values, and the policy-option ratings. The pages in `docs/` that come from `analysis/` (`option*_charts.html`, `county_food_insecurity_map.html`, the summary PDFs) are copies. After rebuilding, copy the changed files from `analysis/` to `docs/` yourself, or the website will show the old versions.
+- **Windows-oriented.** The Excel COM steps and the Edge PDF step do not run on macOS or Linux. The Option 2 and Option 3 analysis scripts need no Excel, but all `.ps1` files were written and tested on Windows PowerShell 5.1.
