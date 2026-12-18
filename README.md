@@ -77,8 +77,6 @@ Compares RI against the other states (difference-in-differences style).
 # Recommendation
 I recommend pursuing Option 2: Enrollment and Retention, which primarily seeks to recover eligible SNAP beneficaries into the program. This measure is the most cost-effective, however it is unclear how many people it would reach. As such, Option 2 works best in coordination and balanced with Option 3, which extends food access efforts outside SNAP eligible households. Policymakers should be cautious of adding burden onto community resources.
 
-# Use of AI
-
 
 # Short Text Analysis Assignment 10/29
 - Selected 25 documents on food access and SNAP benefits in Rhode Island
