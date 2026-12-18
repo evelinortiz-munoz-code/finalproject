@@ -3,7 +3,7 @@
 #   analysis/option3/ri_county_food_insecurity_2019_2024.csv. No Excel or network needed.
 # Run: powershell -File scripts/option3_scripts/option3_analysis.ps1
 $root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent; $out = Join-Path $root 'analysis\option3'
-# Food Bank figures as summarized in qualitative_data/Food_Insecurity_Rhode_Island.pdf (a project summary of Rhode Island Community Food Bank and Feeding America figures; not independently verified)
+# Food Bank figures. 84,400 clients a month (2024) and the 42.2M-meal gap (2024) are from the Rhode Island Community Food Bank 2024 Status Report on Hunger (qualitative_data/2024_Rhode Island Community Food Bank Report.pdf). The 102,000 fall 2025 requests, and the 2019/2023 values, come from the project summary qualitative_data/Food_Insecurity_Rhode_Island.pdf and are not independently verified (the report gives 77,600 monthly clients for 2023, not the 75,000 listed here, which the analysis does not use).
 $FB = @{ClientsPerMonth2024=84400; RecordRequestsFall2025=102000; MealGap2024=42200000; MealGap2019=11300000; ClientsPerMonth2019=53000; ClientsPerMonth2023=75000}
 $ri = Import-Csv "$root\analysis\option1_state_comparison.csv" | ? State -eq 'Rhode Island'
 $lostP = [double]$ri.Persons25 - [double]$ri.Persons26; $lostD = [double]$ri.Ben25 - [double]$ri.Ben26; $lostYr = $lostD*12

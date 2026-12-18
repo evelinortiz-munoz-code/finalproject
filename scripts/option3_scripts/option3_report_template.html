@@ -12,14 +12,14 @@ table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:6px 0}th,td{pad
 svg{width:100%;height:auto;display:block}svg text{fill:#555;font-size:12px}svg .v{fill:#191919;font-weight:600}svg .k{fill:#191919}.tip{display:none}
 </style></head><body>
 <h1>Option 3: Expand Local Food Access</h1>
-<p class="sub">Analysis summary &middot; Rhode Island &middot; Feeding America Map the Meal Gap (2019&ndash;2024), USDA SNAP data (June 2025, June 2026), and Food Bank figures from the project files</p>
+<p class="sub">Analysis summary &middot; Rhode Island &middot; Feeding America Map the Meal Gap (2019&ndash;2024), USDA SNAP data (June 2025, June 2026), and Rhode Island Community Food Bank figures (2024 Status Report; project summary)</p>
 
 <div class="box"><b>Bottom line.</b> Option 3 is the only option that reaches the people SNAP can't, and that group has nearly doubled since 2019. It is fast and works as a stopgap, but at retail prices it costs as much as a SNAP backfill, so its cost advantage depends on how far the food network can stretch a dollar, which the data do not show. Pantries are also already near capacity, so added funding has to expand what they can handle.</div>
 
 <h2>Key findings</h2>
 <ol>
 <li><b>Need has grown, most among people SNAP can't reach.</b> From 2019 to 2024, food insecure people in Rhode Island's five counties rose 41% (103,990 to 146,320) and the annual food budget shortfall rose 80% ($64.7M to $116.2M). The number of food insecure people above the SNAP income limit rose 84% (36,919 to 67,834); they are 46% of the total and can be reached mainly through Option 3.</li>
-<li><b>The SNAP loss equals about 15.0M meals a year.</b> The $62.6M in lost benefits is about 15.0M meals at $4.18 a meal: 54% of the 2024 Feeding America meal gap (27.8M) and 35% of the Food Bank's own reported gap (42.2M, a different method).</li>
+<li><b>The SNAP loss equals about 15.0M meals a year.</b> The $62.6M in lost benefits is about 15.0M meals at $4.18 a meal: 54% of the 2024 Feeding America meal gap (27.8M) and 35% of the Food Bank's own reported gap (42.2M in its 2024 Status Report, a different method).</li>
 <li><b>Pantries have limited room.</b> The Food Bank's member agencies served about 84,400 people a month in 2024, and requests hit a record of over 102,000 in fall 2025. If half of the 24,674 lost SNAP participants turned to pantries, monthly clients would rise 14.6% (to about 96,700). It would take about 71% of them to reach the record.</li>
 <li><b>Cost depends on how far food dollars stretch.</b> Replacing 50% of lost SNAP meals costs $31.3M a year at retail prices (the same as a backfill of that size), $15.7M if food stretches 2x, and $10.4M at 3x. Option 3 beats a backfill on cost per meal only if the food network gets more food per dollar than retail. That figure is not in the data.</li>
 <li><b>County targeting changes with the rule.</b> Providence has 70.5% of food insecure people and 73.9% of food insecure children, but 63.8% of the people above the SNAP limit. Allocating $10M by that last measure sends Providence about $6.4M instead of $7.0M, with more going to Kent, Washington, Newport, and Bristol.</li>
@@ -37,14 +37,14 @@ svg{width:100%;height:auto;display:block}svg text{fill:#555;font-size:12px}svg .
 <ul>
 <li><b>Feeding America, Map the Meal Gap (2019&ndash;2024), county sheets.</b> Food insecure people and children, share above the SNAP income limit (185% of poverty), annual food budget shortfall, and cost per meal for each Rhode Island county. Modeled estimates.</li>
 <li><b>USDA SNAP participants and benefits, June 2025 and June 2026</b> (state tables, data as of September 11, 2026). Used for the 24,674 lost participants and the $5.2M a month in lost benefits.</li>
-<li><b>Rhode Island Community Food Bank figures</b> (84,400 clients a month in 2024, over 102,000 requests in fall 2025, a 42.2M-meal gap in 2024), as summarized in the project file <i>Food Insecurity in Rhode Island, 2019&ndash;Present</i>. Not independently verified; the full Food Bank report could not be read for this analysis.</li>
+<li><b>Rhode Island Community Food Bank figures:</b> 84,400 clients a month in 2024 (January to September average) and a 42.2M-meal gap in 2024, both from the Food Bank's <i>2024 Status Report on Hunger in Rhode Island</i>. The over 102,000 requests in fall 2025 come from the project file <i>Food Insecurity in Rhode Island, 2019&ndash;Present</i> and were not independently verified.</li>
 <li><b>Assumptions, not data:</b> the share of lost SNAP participants who turn to pantries (10&ndash;100%) and how far food dollars stretch (1x to 3x retail).</li>
 </ul>
 <p class="note">Reproduce with <code>scripts/option3_scripts/option3_analysis.ps1</code>; outputs are in <code>analysis/option3/</code>.</p>
 
 <h2>Charts</h2>
 <div class="keep"><h3>1. Need has grown, most among people SNAP can't reach (index, 2019 = 100)</h3><div id="c1"></div><p class="note">Five counties summed; Feeding America modeled estimates.</p></div>
-<div class="keep"><h3>2. Pressure on pantries if lost SNAP participants turn to them</h3><div id="c2"></div><p class="note">The share who turn to pantries is an assumption. Baseline and record are Food Bank figures from the project files, not independently verified.</p></div>
+<div class="keep"><h3>2. Pressure on pantries if lost SNAP participants turn to them</h3><div id="c2"></div><p class="note">The share who turn to pantries is an assumption. The 2024 baseline is from the Food Bank's 2024 Status Report on Hunger. The fall 2025 record is from a project summary and was not independently verified.</p></div>
 <div class="keep"><h3>3. What replacing lost SNAP meals could cost</h3><div id="c3"></div><p class="note">How far food dollars stretch is an assumption. At 1x the cost equals a SNAP backfill of the same size.</p></div>
 <div class="keep"><h3>4. Where a $10M appropriation would go, by allocation rule</h3><div id="c4"></div></div>
 
@@ -59,7 +59,7 @@ svg{width:100%;height:auto;display:block}svg text{fill:#555;font-size:12px}svg .
 <h2 class="keep">Limits and next steps</h2>
 <ul>
 <li><b>How far food dollars stretch.</b> The food network's cost per meal compared with retail is the key missing number; the Food Bank could supply it.</li>
-<li><b>Food Bank figures are secondhand.</b> They come from a project summary document, not the full report, and the Food Bank's meal-gap method differs from Feeding America's.</li>
+<li><b>One Food Bank figure is secondhand.</b> The 2024 figures come from the Food Bank's 2024 Status Report, but the fall 2025 record of over 102,000 requests comes from a project summary and was not independently verified. The Food Bank's meal-gap method also differs from Feeding America's.</li>
 <li><b>No neighborhood-level data.</b> All five counties are classified metro, so the county data cannot show rural or neighborhood access gaps. Siting mobile markets needs tract-level data such as the USDA Food Access Research Atlas, which is not in the project files.</li>
 <li><b>Who turns to pantries is unknown.</b> Pantry use among former SNAP participants and pantry capacity limits (hours, storage, transportation) would sharpen the pantry-strain scenarios.</li>
 <li><b>Modeled estimates.</b> Feeding America's county figures carry more uncertainty than state figures.</li>
