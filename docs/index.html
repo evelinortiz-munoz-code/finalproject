@@ -43,7 +43,7 @@
   nav { position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--line); z-index: 5; }
   nav .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: thin; }
   nav .wrap { overflow-x: auto; } nav a { white-space: nowrap; }
-  nav a { padding: 12px 8px; font-size: .94rem; white-space: nowrap; text-decoration: none; color: var(--ink); font-weight: 600; border-bottom: 3px solid transparent; }
+  nav a { padding: 12px 6px; font-size: .9rem; white-space: nowrap; text-decoration: none; color: var(--ink); font-weight: 600; border-bottom: 3px solid transparent; }
   nav a:hover, nav a:focus-visible { border-bottom-color: var(--accent); }
   section { padding: 56px 0 40px; scroll-margin-top: 48px; }
   section:nth-of-type(even) { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
@@ -168,6 +168,7 @@
   <a href="#policy-options">Policy Options</a>
   <a href="#recommendation">Recommendation</a>
   <a href="#sources">Sources</a>
+  <a href="#ai-use">Use of AI</a>
 </div></nav>
 
 <main>
@@ -653,6 +654,22 @@
     <thead><tr><th>Title</th><th>Publisher</th><th>Type</th><th>Date</th></tr></thead>
     <tbody id="docs"></tbody>
   </table></div>
+</section>
+
+<section id="ai-use">
+  <h2>Use of AI</h2>
+  <p class="lede">How Claude was used in this project, and where its limits showed up.</p>
+
+  <div class="card prose">
+    <p>Claude was used specifically during the <strong>Assemble the Evidence</strong>, <strong>Project the Outcomes</strong>, and <strong>Confront the Tradeoffs</strong> steps to gauge the impact of each policy option. The AI agents were useful for quantitative analysis and data visualization.</p>
+
+    <h3 style="margin-top:18px">Limitations and manual corrections</h3>
+    <ul class="plain">
+      <li><strong>Outdated figures.</strong> Some of the food insecurity figures were outdated, so I looked up those figures manually.</li>
+      <li><strong>Current News.</strong> This section at first contained only articles from more than six months ago. To correct this, I searched manually for more recent news articles and added them to the site individually.</li>
+      <li><strong>Manually collected data.</strong> The analysis did not account for the manual data included in the qualitative data reports. For example, I went back through the site and cited the 18.5% figure from the Center on Budget and Policy Priorities dashboard.</li>
+    </ul>
+  </div>
 </section>
 
 </main>
